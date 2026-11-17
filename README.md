@@ -88,7 +88,7 @@ VCC経由で導入した場合は、`Manage Project`に表示される`-`ボタ�
 
 ## サポート
 
-不具合や要望は[GitHub Issues](https://github.com/Serre-XA/EasyCarry-System-VPM-Runtime/issues)へお寄せください。
+不具合や要望はBoothのお問い合わせからお願いします。
 
 ## クレジット
 
