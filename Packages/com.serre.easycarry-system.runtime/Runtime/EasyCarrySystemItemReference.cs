@@ -60,6 +60,7 @@ namespace Serre.EasyCarrySystem
         public float[] MainWeights = new float[MainWeightCount];
         public bool[] HideWhenAttachedDefaults = new bool[NumberedAttachPointCount];
         public bool WorldFixedDefault;
+        public bool ThrowDefault;
         public bool CanSwitchHandsDefault = true;
         public EasyCarrySystemGestureMask LeftHandGrabGestures = EasyCarrySystemGestureSettings.DefaultGrabGestures;
         public EasyCarrySystemGestureMask RightHandGrabGestures = EasyCarrySystemGestureSettings.DefaultGrabGestures;

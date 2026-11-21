@@ -20,6 +20,7 @@ namespace Serre.EasyCarrySystem.Editor
         private const string ContactHeightPath = "height";
         private const string ContactSizePath = "size";
         private const string WorldFixedParameterName = "Item/CanFreeze";
+        private const string ThrowParameterName = "Item/CanThrow";
         private const string SwitchHandsParameterName = "Item/CanSwitchHands";
         private const int SlotCount = 16;
         private const int MaxSourceCount = 16;
@@ -529,6 +530,10 @@ namespace Serre.EasyCarrySystem.Editor
                 {
                     snapshot.WorldFixedDefault = parameter.defaultValue > 0.5f;
                 }
+                else if (parameter.nameOrPrefix == ThrowParameterName)
+                {
+                    snapshot.ThrowDefault = parameter.defaultValue > 0.5f;
+                }
                 else if (parameter.nameOrPrefix == SwitchHandsParameterName)
                 {
                     snapshot.CanSwitchHandsDefault = parameter.defaultValue > 0.5f;
@@ -569,6 +574,20 @@ namespace Serre.EasyCarrySystem.Editor
                 if (parameter.nameOrPrefix == WorldFixedParameterName)
                 {
                     var defaultValue = snapshot.WorldFixedDefault ? 1f : 0f;
+                    if (!Mathf.Approximately(parameter.defaultValue, defaultValue)
+                        || !parameter.hasExplicitDefaultValue)
+                    {
+                        parameter.defaultValue = defaultValue;
+                        parameter.hasExplicitDefaultValue = true;
+                        parametersComponent.parameters[parameterIndex] = parameter;
+                        changed = true;
+                    }
+
+                    continue;
+                }
+                if (parameter.nameOrPrefix == ThrowParameterName)
+                {
+                    var defaultValue = snapshot.ThrowDefault ? 1f : 0f;
                     if (!Mathf.Approximately(parameter.defaultValue, defaultValue)
                         || !parameter.hasExplicitDefaultValue)
                     {
