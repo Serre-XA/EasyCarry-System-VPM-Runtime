@@ -564,7 +564,6 @@ Transform:
   - {fileID: 2671010739641924276}
   - {fileID: 7716815815571852808}
   - {fileID: 8766293659738539245}
-  - {fileID: 8854451647694762250}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &8511939616378853918
@@ -626,8 +625,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.18.7
-    MinimumVersion: 1.18.0
+    UpdatedAtVersion: 1.19.0
+    MinimumVersion: 1.19.0
   parameters:
   - nameOrPrefix: AttachPoint/00/ItemAttached
     remapTo: 
@@ -635,6 +634,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 1
     hasExplicitDefaultValue: 1
@@ -645,6 +648,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -655,6 +662,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -665,6 +676,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -675,6 +690,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -685,6 +704,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -695,6 +718,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -705,6 +732,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -715,6 +746,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -725,6 +760,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -735,6 +774,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -745,6 +788,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -755,6 +802,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 1
     hasExplicitDefaultValue: 1
@@ -765,6 +816,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -775,6 +830,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -785,6 +844,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -795,6 +858,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -805,6 +872,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -815,6 +886,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -825,6 +900,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -835,6 +914,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -845,6 +928,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -855,6 +942,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -865,6 +956,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -875,6 +970,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -885,6 +984,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -895,6 +998,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -905,6 +1012,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -915,6 +1026,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -925,6 +1040,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -935,6 +1054,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -945,6 +1068,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -955,6 +1082,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -965,6 +1096,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -975,6 +1110,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -985,6 +1124,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -995,6 +1138,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1005,6 +1152,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1015,6 +1166,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1025,6 +1180,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1035,6 +1194,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1045,6 +1208,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1055,6 +1222,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1065,6 +1236,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1075,6 +1250,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1085,6 +1264,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -1095,6 +1278,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1105,6 +1292,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1115,6 +1306,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1125,6 +1320,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1135,6 +1334,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1145,6 +1348,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1155,6 +1362,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1165,6 +1376,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1175,6 +1390,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1185,6 +1404,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1195,6 +1418,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1205,6 +1432,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1215,6 +1446,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1225,6 +1460,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1235,6 +1474,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 1
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1245,6 +1488,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 0
     localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1255,6 +1502,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1265,16 +1516,10 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 1
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/IsThrown
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 3
-    localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
@@ -1285,136 +1530,52 @@ MonoBehaviour:
     isPrefix: 0
     syncType: 3
     localOnly: 1
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/X
+  - nameOrPrefix: Item/IsThrownL
     remapTo: 
     internalParameter: 1
     isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
+    syncType: 3
+    localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Y
+  - nameOrPrefix: Item/IsThrownR
     remapTo: 
     internalParameter: 1
     isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
+    syncType: 3
+    localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Z
+  - nameOrPrefix: Item/BlendTree/DirectWeight
     remapTo: 
     internalParameter: 1
     isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
-    saved: 0
-    hasExplicitDefaultValue: 1
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderVelocityX
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderVelocityY
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderVelocityZ
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Position/X
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
-    saved: 0
-    hasExplicitDefaultValue: 1
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Position/Y
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
-    saved: 0
-    hasExplicitDefaultValue: 1
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Position/Z
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0.5
-    saved: 0
-    hasExplicitDefaultValue: 1
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderLocalPositionX
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderLocalPositionY
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/Velocity/Raw_SenderLocalPositionZ
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 0
-    syncType: 2
-    localOnly: 1
+    syncType: 0
+    localOnly: 0
+    bitWidth: 0
+    representation: 0
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
     defaultValue: 0
     saved: 0
     hasExplicitDefaultValue: 0
@@ -4696,183 +4857,6 @@ MonoBehaviour:
     MinimumVersion: 
   menuToAppend: {fileID: 11400000, guid: 30f7c293e19fc744daf64d486176077b, type: 2}
   installTargetMenu: {fileID: 11400000, guid: 30f7c293e19fc744daf64d486176077b, type: 2}
---- !u!1 &6635850684262512015
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8854451647694762250}
-  - component: {fileID: 445585213753192318}
-  - component: {fileID: 5461081638277555746}
-  m_Layer: 0
-  m_Name: Contact_VelocityReciver
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8854451647694762250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6635850684262512015}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4114172853962695540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &445585213753192318
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6635850684262512015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1450912254, guid: 80f1b8067b0760e4bb45023bc2e9de66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rootTransform: {fileID: 0}
-  shapeType: 0
-  radius: 3
-  height: 2
-  size: {x: 1, y: 1, z: 1}
-  position: {x: 0, y: 0, z: 0}
-  rotation: {x: 0, y: 0, z: 0, w: 1}
-  localOnly: 1
-  contentTypes: 1
-  collisionTags:
-  - CarryItem_00
-  allowSelf: 1
-  allowOthers: 0
-  useFaceProximity: 0
-  receiverType: 0
-  parameter: Item/Velocity/Raw
-  minVelocity: 0.05
-  writeToMaterials: 0
-  writeToMaterialsContactTags: 0
-  separateShaderParameter: 
-  shaderTargetRenderers: []
-  advancedParameters: 10
---- !u!114 &5461081638277555746
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6635850684262512015}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1116338486, guid: 58e2f01a24261a14cb82e6d3399e8b16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsActive: 1
-  GlobalWeight: 1
-  TargetTransform: {fileID: 0}
-  SmoothingFactor: 0
-  SolveInLocalSpace: 0
-  FreezeToWorld: 0
-  RebakeOffsetsWhenUnfrozen: 0
-  Locked: 1
-  Sources:
-    source0:
-      SourceTransform: {fileID: 2718708834629058466}
-      Weight: 1
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source1:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source2:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source3:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source4:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source5:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source6:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source7:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source8:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source9:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source10:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source11:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source12:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source13:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source14:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    source15:
-      SourceTransform: {fileID: 0}
-      Weight: 0
-      ParentPositionOffset: {x: 0, y: 0, z: 0}
-      ParentRotationOffset: {x: 0, y: 0, z: 0}
-    totalLength: 1
-    overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
-  PositionAtRest: {x: 0, y: 0, z: 0}
-  PositionOffset: {x: 0, y: 0, z: 0}
-  AffectsPositionX: 1
-  AffectsPositionY: 1
-  AffectsPositionZ: 1
 --- !u!1 &6806677825729872659
 GameObject:
   m_ObjectHideFlags: 0
@@ -5560,7 +5544,7 @@ ConfigurableJoint:
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
-  m_AutoConfigureConnectedAnchor: 1
+  m_AutoConfigureConnectedAnchor: 0
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}

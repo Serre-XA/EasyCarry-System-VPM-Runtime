@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: TargetVelocityY
+  m_Name: TargetPositionZ_Max
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -23,18 +23,9 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -15
-        inSlope: 30
-        outSlope: 30
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 15
-        inSlope: 30
-        outSlope: 30
+        value: 3
+        inSlope: 6
+        outSlope: 6
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
@@ -42,7 +33,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_TargetVelocity.y
+    attribute: m_TargetPosition.z
     path: CarryItem/CI_MainConst
     classID: 153
     script: {fileID: 0}
@@ -57,7 +48,7 @@ AnimationClip:
     genericBindings:
     - serializedVersion: 2
       path: 2789758555
-      attribute: 1097726897
+      attribute: 113053991
       script: {fileID: 0}
       typeID: 153
       customType: 0
@@ -70,7 +61,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 0
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -92,18 +83,9 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -15
-        inSlope: 30
-        outSlope: 30
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 15
-        inSlope: 30
-        outSlope: 30
+        value: 3
+        inSlope: 6
+        outSlope: 6
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
@@ -111,7 +93,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_TargetVelocity.y
+    attribute: m_TargetPosition.z
     path: CarryItem/CI_MainConst
     classID: 153
     script: {fileID: 0}
