@@ -19,6 +19,7 @@ namespace Serre.EasyCarrySystem.Editor
         private const string ContactRadiusPath = "radius";
         private const string ContactHeightPath = "height";
         private const string ContactSizePath = "size";
+        internal const string ReleaseModeParameterName = "Item/ReleaseMode";
         private const string WorldFixedParameterName = "Item/CanFreeze";
         private const string ThrowParameterName = "Item/CanThrow";
         private const string SwitchHandsParameterName = "Item/CanSwitchHands";
@@ -362,9 +363,13 @@ namespace Serre.EasyCarrySystem.Editor
             }
 
             EasyCarrySystemEditorSharedUtility.EnsureMenuObjectReferences(targets);
+            if (!targets.ItemSettings.ReleaseModeInitialized)
+                SetReleaseModeDefault(targets, GetReleaseModeDefault(targets));
             var snapshot = new EasyCarrySystemItemSettings
             {
                 Initialized = true,
+                ReleaseModeInitialized = targets.ItemSettings.ReleaseModeInitialized,
+                ReleaseModeDefault = targets.ItemSettings.ReleaseModeDefault,
                 NumberedAttachPointOrder = targets.GetNumberedAttachPointOrder(),
             };
             for (var i = 0; i < AttachPointNames.Length; i++)
@@ -508,6 +513,55 @@ namespace Serre.EasyCarrySystem.Editor
             EditorUtility.SetDirty(targets);
         }
 
+        // Inspector reads must not modify prefabs. Commit migration on capture/restore.
+        internal static int GetReleaseModeDefault(EasyCarrySystemItemReference targets)
+        {
+            var settings = targets.ItemSettings;
+            var parameters = targets.GeneratedEasyCarrySystem != null
+                ? targets.GeneratedEasyCarrySystem.GetComponent<ModularAvatarParameters>() : null;
+            var mode = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == ReleaseModeParameterName);
+            if (settings.ReleaseModeInitialized)
+                return mode.HasValue && mode.Value.nameOrPrefix == ReleaseModeParameterName
+                    ? Mathf.RoundToInt(mode.Value.defaultValue) : settings.ReleaseModeDefault;
+            if (settings.Initialized)
+                return GetStoredReleaseMode(settings);
+            // New items may already have a default configured in MA Parameters.
+            if (mode.HasValue && !Mathf.Approximately(mode.Value.defaultValue, 0f))
+                return Mathf.RoundToInt(mode.Value.defaultValue);
+            var freeze = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == WorldFixedParameterName);
+            var throwing = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == ThrowParameterName);
+            return throwing.HasValue && throwing.Value.defaultValue > 0.5f ? 2
+                : freeze.HasValue && freeze.Value.defaultValue > 0.5f ? 1 : 0;
+        }
+
+        private static int GetStoredReleaseMode(EasyCarrySystemItemSettings settings)
+        {
+            return settings.ReleaseModeInitialized ? settings.ReleaseModeDefault
+                : settings.ThrowDefault ? 2 : settings.WorldFixedDefault ? 1 : 0;
+        }
+
+        internal static bool SetReleaseModeDefault(EasyCarrySystemItemReference targets, int mode)
+        {
+            var parameters = targets.GeneratedEasyCarrySystem != null
+                ? targets.GeneratedEasyCarrySystem.GetComponent<ModularAvatarParameters>() : null;
+            var index = parameters?.parameters?.FindIndex(p => !p.isPrefix && p.nameOrPrefix == ReleaseModeParameterName) ?? -1;
+            if (index < 0) return false;
+
+            var parameter = parameters.parameters[index];
+            Undo.RecordObject(targets, "Set Easy Carry System Release Mode");
+            Undo.RecordObject(parameters, "Set Easy Carry System Release Mode");
+            parameter.defaultValue = mode;
+            parameter.hasExplicitDefaultValue = true;
+            parameters.parameters[index] = parameter;
+            targets.ItemSettings.ReleaseModeDefault = mode;
+            targets.ItemSettings.ReleaseModeInitialized = true;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(parameters);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(targets);
+            EditorUtility.SetDirty(parameters);
+            EditorUtility.SetDirty(targets);
+            return true;
+        }
+
         private static void CaptureOptionDefaults(EasyCarrySystemItemReference targets, EasyCarrySystemItemSettings snapshot)
         {
             var parametersComponent = targets.GeneratedEasyCarrySystem != null
@@ -526,7 +580,12 @@ namespace Serre.EasyCarrySystem.Editor
                     continue;
                 }
 
-                if (parameter.nameOrPrefix == WorldFixedParameterName)
+                if (parameter.nameOrPrefix == ReleaseModeParameterName)
+                {
+                    snapshot.ReleaseModeDefault = Mathf.RoundToInt(parameter.defaultValue);
+                    snapshot.ReleaseModeInitialized = true;
+                }
+                else if (parameter.nameOrPrefix == WorldFixedParameterName)
                 {
                     snapshot.WorldFixedDefault = parameter.defaultValue > 0.5f;
                 }
@@ -560,6 +619,9 @@ namespace Serre.EasyCarrySystem.Editor
             {
                 return;
             }
+
+            // Set the migration marker before the restored settings are captured again.
+            SetReleaseModeDefault(targets, GetStoredReleaseMode(snapshot));
 
             Undo.RecordObject(parametersComponent, "Restore Easy Carry System Option Defaults");
             var changed = false;

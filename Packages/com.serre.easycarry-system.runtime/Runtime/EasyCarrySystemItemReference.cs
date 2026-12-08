@@ -59,6 +59,9 @@ namespace Serre.EasyCarrySystem
         public EasyCarrySystemContactSettings[] Contacts = new EasyCarrySystemContactSettings[ContactCount];
         public float[] MainWeights = new float[MainWeightCount];
         public bool[] HideWhenAttachedDefaults = new bool[NumberedAttachPointCount];
+        // Keep legacy defaults for migration of existing items.
+        public bool ReleaseModeInitialized;
+        public int ReleaseModeDefault;
         public bool WorldFixedDefault;
         public bool ThrowDefault;
         public bool CanSwitchHandsDefault = true;

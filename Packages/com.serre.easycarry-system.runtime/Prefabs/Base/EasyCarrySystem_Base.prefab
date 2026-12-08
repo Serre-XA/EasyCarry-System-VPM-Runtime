@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.18.7
-    MinimumVersion: 1.18.0
+    UpdatedAtVersion: 1.19.1
+    MinimumVersion: 1.19.0
   Control:
     name: 
     icon: {fileID: 2800000, guid: 48d736556f8fe254a914d0a8610b9459, type: 3}
@@ -63,7 +63,7 @@ MonoBehaviour:
   isSynced: 1
   isSaved: 1
   isDefault: 0
-  automaticValue: 1
+  automaticValue: 0
   label: 
 --- !u!1 &124301493073717890
 GameObject:
@@ -1524,14 +1524,14 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: Item/CanThrow
+  - nameOrPrefix: Item/ReleaseMode
     remapTo: 
     internalParameter: 1
     isPrefix: 0
-    syncType: 3
+    syncType: 1
     localOnly: 1
-    bitWidth: 0
-    representation: 0
+    bitWidth: 3
+    representation: 1
     useCustomLerpDuration: 0
     customLerpDuration: 0
     defaultValue: 0
@@ -1740,8 +1740,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.18.7
-    MinimumVersion: 1.18.0
+    UpdatedAtVersion: 1.19.1
+    MinimumVersion: 1.19.0
   Control:
     name: 
     icon: {fileID: 2800000, guid: 5acca5d9b1a37724880f1a1dc1bc54d3, type: 3}
@@ -1758,7 +1758,7 @@ MonoBehaviour:
   isSynced: 1
   isSaved: 1
   isDefault: 0
-  automaticValue: 1
+  automaticValue: 0
   label: 
 --- !u!1 &1402071733573902849
 GameObject:
@@ -3178,8 +3178,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.18.7
-    MinimumVersion: 1.18.0
+    UpdatedAtVersion: 1.19.1
+    MinimumVersion: 1.19.0
   Control:
     name: 
     icon: {fileID: 2800000, guid: cc4c13c05f8c4e943885903095b7474a, type: 3}
@@ -3196,7 +3196,7 @@ MonoBehaviour:
   isSynced: 1
   isSaved: 1
   isDefault: 0
-  automaticValue: 1
+  automaticValue: 0
   label: 
 --- !u!1 &4264275130339872868
 GameObject:
@@ -4314,8 +4314,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.18.7
-    MinimumVersion: 1.18.0
+    UpdatedAtVersion: 1.19.1
+    MinimumVersion: 1.19.0
   Control:
     name: 
     icon: {fileID: 2800000, guid: 16e0846165acaa1429417e757c53ef9b, type: 3}
@@ -4332,7 +4332,7 @@ MonoBehaviour:
   isSynced: 1
   isSaved: 1
   isDefault: 0
-  automaticValue: 1
+  automaticValue: 0
   label: 
 --- !u!1 &6329072205952455913
 GameObject:
