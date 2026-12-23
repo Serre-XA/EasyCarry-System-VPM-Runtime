@@ -243,7 +243,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/ThrowPos/L
+  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/Position/L
     remapTo: 
     internalParameter: 0
     isPrefix: 0
@@ -257,7 +257,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/Position/R
     remapTo: 
     internalParameter: 0
     isPrefix: 0
@@ -271,33 +271,33 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 1
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/ThrowVel/L
+  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/Velocity/L
     remapTo: 
     internalParameter: 0
     isPrefix: 0
-    syncType: 3
-    localOnly: 1
+    syncType: 0
+    localOnly: 0
     bitWidth: 0
     representation: 0
     useCustomLerpDuration: 0
     customLerpDuration: 0
     defaultValue: 0
     saved: 0
-    hasExplicitDefaultValue: 1
+    hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/ThrowVel/R
+  - nameOrPrefix: EasyCarrySystem/DataWrite/Item/Velocity/R
     remapTo: 
     internalParameter: 0
     isPrefix: 0
-    syncType: 3
-    localOnly: 1
+    syncType: 0
+    localOnly: 0
     bitWidth: 0
     representation: 0
     useCustomLerpDuration: 0
     customLerpDuration: 0
     defaultValue: 0
     saved: 0
-    hasExplicitDefaultValue: 1
+    hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
   - nameOrPrefix: EasyCarrySystem/Item/ThrowPos/L/X
     remapTo: 
@@ -734,34 +734,6 @@ MonoBehaviour:
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
   - nameOrPrefix: EasyCarrySystem/Cache/Item/ThrowVel/R/Z
-    remapTo: 
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/Item/ThrowRequested/L
-    remapTo: 
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/Item/ThrowRequested/R
     remapTo: 
     internalParameter: 0
     isPrefix: 0

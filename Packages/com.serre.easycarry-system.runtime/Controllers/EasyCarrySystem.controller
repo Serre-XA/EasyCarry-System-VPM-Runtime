@@ -928,7 +928,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parameters:
   - type: 0
-    name: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+    name: EasyCarrySystem/DataWrite/Item/Position/R
     source: 
     value: 1
     valueMin: 0
@@ -941,7 +941,7 @@ MonoBehaviour:
     destMin: 0
     destMax: 0
   - type: 0
-    name: EasyCarrySystem/Item/ThrowRequested/R
+    name: EasyCarrySystem/DataWrite/Item/Velocity/R
     source: 
     value: 1
     valueMin: 0
@@ -2025,7 +2025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parameters:
   - type: 0
-    name: EasyCarrySystem/DataWrite/Item/ThrowPos/L
+    name: EasyCarrySystem/DataWrite/Item/Position/L
     source: 
     value: 1
     valueMin: 0
@@ -2038,7 +2038,7 @@ MonoBehaviour:
     destMin: 0
     destMax: 0
   - type: 0
-    name: EasyCarrySystem/Item/ThrowRequested/L
+    name: EasyCarrySystem/DataWrite/Item/Velocity/L
     source: 
     value: 1
     valueMin: 0
@@ -2782,10 +2782,10 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
     m_EventTreshold: 0
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 0}
@@ -3460,10 +3460,10 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
     m_EventTreshold: 0
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 0}
@@ -5214,25 +5214,25 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowPos/L
+  - m_Name: EasyCarrySystem/DataWrite/Item/Position/L
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowVel/L
+  - m_Name: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+  - m_Name: EasyCarrySystem/DataWrite/Item/Position/R
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowVel/R
+  - m_Name: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -5598,18 +5598,6 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/Item/ThrowRequested/L
-    m_Type: 4
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 0}
-  - m_Name: EasyCarrySystem/Item/ThrowRequested/R
-    m_Type: 4
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 0}
   m_AnimatorLayers:
   - serializedVersion: 5
     m_Name: Base Layer
@@ -5781,7 +5769,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parameters:
   - type: 0
-    name: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+    name: EasyCarrySystem/DataWrite/Item/Position/R
     source: 
     value: 1
     valueMin: 0
@@ -5794,7 +5782,7 @@ MonoBehaviour:
     destMin: 0
     destMax: 0
   - type: 0
-    name: EasyCarrySystem/Item/ThrowRequested/R
+    name: EasyCarrySystem/DataWrite/Item/Velocity/R
     source: 
     value: 1
     valueMin: 0
@@ -6752,10 +6740,10 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
     m_EventTreshold: 0
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   - m_ConditionMode: 2
     m_ConditionEvent: Dummy/AlwaysON

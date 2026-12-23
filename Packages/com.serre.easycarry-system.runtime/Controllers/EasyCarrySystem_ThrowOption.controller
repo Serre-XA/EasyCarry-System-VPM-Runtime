@@ -1,135 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1101 &-9187106508784484813
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/L
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 615892246814810094}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1102 &-9050987723086880537
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: New State
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: -9187106508784484813}
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1101 &-8646634236937134600
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/R
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1647980655542566699}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &-8587942042976809905
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Dummy/AlwaysON
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: -8151842771358027527}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1102 &-8151842771358027527
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: New State 0
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 5786841129503680500}
-  m_StateMachineBehaviours:
-  - {fileID: -6429692367243233114}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1107 &-7169680910271774240
 AnimatorStateMachine:
   serializedVersion: 6
@@ -152,34 +22,6 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: -6301132965960845236}
---- !u!114 &-6429692367243233114
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parameters:
-  - type: 0
-    name: EasyCarrySystem/DataWrite/Item/ThrowPos/L
-    source: 
-    value: 0
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
-    destMin: 0
-    destMax: 0
-  localOnly: 1
-  debugString: 
 --- !u!1102 &-6301132965960845236
 AnimatorState:
   serializedVersion: 6
@@ -206,58 +48,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &-5757386896507142322
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: New State
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: -8646634236937134600}
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1101 &-4746470609317664512
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/R
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 0}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 1
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1107 &-2383434762339998711
 AnimatorStateMachine:
   serializedVersion: 6
@@ -268,14 +58,14 @@ AnimatorStateMachine:
   m_Name: ThrowPosL_Param
   m_ChildStates:
   - serializedVersion: 1
-    m_State: {fileID: 615892246814810094}
-    m_Position: {x: 300, y: 0, z: 0}
+    m_State: {fileID: 720000000}
+    m_Position: {x: 300, y: 60, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: -9050987723086880537}
-    m_Position: {x: 300, y: 100, z: 0}
+    m_State: {fileID: 720000001}
+    m_Position: {x: 300, y: 160, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: -8151842771358027527}
-    m_Position: {x: 600, y: 0, z: 0}
+    m_State: {fileID: 720000002}
+    m_Position: {x: 650, y: 60, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -285,7 +75,7 @@ AnimatorStateMachine:
   m_EntryPosition: {x: 50, y: 120, z: 0}
   m_ExitPosition: {x: 620, y: 100, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -9050987723086880537}
+  m_DefaultState: {fileID: 720000000}
 --- !u!91 &9100000
 AnimatorController:
   m_ObjectHideFlags: 0
@@ -301,25 +91,25 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 1
     m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowPos/L
+  - m_Name: EasyCarrySystem/DataWrite/Item/Position/L
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowVel/L
+  - m_Name: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowPos/R
+  - m_Name: EasyCarrySystem/DataWrite/Item/Position/R
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/DataWrite/Item/ThrowVel/R
+  - m_Name: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -469,51 +259,75 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/Item/ThrowRequested/L
-    m_Type: 4
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 9100000}
-  - m_Name: EasyCarrySystem/Item/ThrowRequested/R
-    m_Type: 4
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/L/X
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/L/Y
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/L/Z
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/R/X
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/R/Y
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
   - m_Name: EasyCarrySystem/Cache/Item/ThrowVel/R/Z
     m_Type: 1
-    m_DefaultFloat: 0.5
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/L/X
+    m_Type: 1
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/L/Y
+    m_Type: 1
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/L/Z
+    m_Type: 1
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/R/X
+    m_Type: 1
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/R/Y
+    m_Type: 1
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: EasyCarrySystem/Cache/Item/ThrowPos/R/Z
+    m_Type: 1
+    m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
@@ -543,8 +357,8 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: ThrowVelL_Param
-    m_StateMachine: {fileID: 4402928421413460596}
+    m_Name: ThrowPosR_Param
+    m_StateMachine: {fileID: 1669283334695615254}
     m_Mask: {fileID: 0}
     m_Motions: []
     m_Behaviours: []
@@ -555,8 +369,8 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: ThrowPosR_Param
-    m_StateMachine: {fileID: 1669283334695615254}
+    m_Name: ThrowVelL_Param
+    m_StateMachine: {fileID: 4402928421413460596}
     m_Mask: {fileID: 0}
     m_Motions: []
     m_Behaviours: []
@@ -673,7 +487,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000002}
@@ -698,7 +512,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000001}
@@ -735,11 +549,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/L/Y
     source: Hand/L/Raw_SenderVelocityY
@@ -748,11 +562,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/L/Z
     source: Hand/L/Raw_SenderVelocityZ
@@ -761,11 +575,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   localOnly: 1
   debugString: 
 --- !u!1101 &710000006
@@ -777,7 +591,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000002}
@@ -802,7 +616,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000000}
@@ -839,11 +653,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/L/Y
     source: Hand/L/Raw_SenderVelocityY
@@ -852,11 +666,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/L/Z
     source: Hand/L/Raw_SenderVelocityZ
@@ -865,11 +679,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   localOnly: 1
   debugString: 
 --- !u!1101 &710000009
@@ -881,7 +695,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/L
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000000}
@@ -918,11 +732,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 3
     name: EasyCarrySystem/Item/ThrowVel/L/Y
     source: EasyCarrySystem/Cache/Item/ThrowVel/L/Y
@@ -931,11 +745,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 3
     name: EasyCarrySystem/Item/ThrowVel/L/Z
     source: EasyCarrySystem/Cache/Item/ThrowVel/L/Z
@@ -944,13 +758,13 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 0
-    name: EasyCarrySystem/Item/ThrowRequested/L
+    name: EasyCarrySystem/DataWrite/Item/Velocity/L
     source: 
     value: 0
     valueMin: 0
@@ -1059,7 +873,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000013}
@@ -1084,7 +898,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000012}
@@ -1121,11 +935,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/R/Y
     source: Hand/R/Raw_SenderVelocityY
@@ -1134,11 +948,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/R/Z
     source: Hand/R/Raw_SenderVelocityZ
@@ -1147,11 +961,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   localOnly: 1
   debugString: 
 --- !u!1101 &710000017
@@ -1163,7 +977,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000013}
@@ -1188,7 +1002,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000011}
@@ -1225,11 +1039,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/R/Y
     source: Hand/R/Raw_SenderVelocityY
@@ -1238,11 +1052,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   - type: 3
     name: EasyCarrySystem/Cache/Item/ThrowVel/R/Z
     source: Hand/R/Raw_SenderVelocityZ
@@ -1251,11 +1065,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 1
-    sourceMin: -8
-    sourceMax: 8
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
     destMin: 0
-    destMax: 1
+    destMax: 0
   localOnly: 1
   debugString: 
 --- !u!1101 &710000020
@@ -1267,7 +1081,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/Item/ThrowRequested/R
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Velocity/R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 710000011}
@@ -1304,11 +1118,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 3
     name: EasyCarrySystem/Item/ThrowVel/R/Y
     source: EasyCarrySystem/Cache/Item/ThrowVel/R/Y
@@ -1317,11 +1131,11 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 3
     name: EasyCarrySystem/Item/ThrowVel/R/Z
     source: EasyCarrySystem/Cache/Item/ThrowVel/R/Z
@@ -1330,13 +1144,13 @@ MonoBehaviour:
     valueMax: 0
     chance: 0
     preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
+    convertRange: 1
+    sourceMin: -8
+    sourceMax: 8
     destMin: 0
-    destMax: 0
+    destMax: 1
   - type: 0
-    name: EasyCarrySystem/Item/ThrowRequested/R
+    name: EasyCarrySystem/DataWrite/Item/Velocity/R
     source: 
     value: 0
     valueMin: 0
@@ -1350,45 +1164,21 @@ MonoBehaviour:
     destMax: 0
   localOnly: 1
   debugString: 
---- !u!1101 &401351099179876915
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Dummy/AlwaysON
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 2146074578942133564}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1102 &615892246814810094
+--- !u!1102 &720000000
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Throw_Write
+  m_Name: Sample_A
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: -8587942042976809905}
+  - {fileID: 720000003}
+  - {fileID: 720000004}
   m_StateMachineBehaviours:
-  - {fileID: 1939062514125360736}
+  - {fileID: 720000005}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -1403,6 +1193,749 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!1102 &720000001
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sample_B
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 720000006}
+  - {fileID: 720000007}
+  m_StateMachineBehaviours:
+  - {fileID: 720000008}
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &720000002
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Commit
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 720000009}
+  m_StateMachineBehaviours:
+  - {fileID: 720000010}
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1101 &720000003
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000002}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!1101 &720000004
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000001}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.05
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000005
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/X
+    source: Hand/L/Raw_SenderLocalPositionX
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/Y
+    source: Hand/L/Raw_SenderLocalPositionY
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/Z
+    source: Hand/L/Raw_SenderLocalPositionZ
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
+--- !u!1101 &720000006
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000002}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!1101 &720000007
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000000}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.05
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000008
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/X
+    source: Hand/L/Raw_SenderLocalPositionX
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/Y
+    source: Hand/L/Raw_SenderLocalPositionY
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/L/Z
+    source: Hand/L/Raw_SenderLocalPositionZ
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
+--- !u!1101 &720000009
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/L
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000000}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000010
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/L/X
+    source: EasyCarrySystem/Cache/Item/ThrowPos/L/X
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/L/Y
+    source: EasyCarrySystem/Cache/Item/ThrowPos/L/Y
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/L/Z
+    source: EasyCarrySystem/Cache/Item/ThrowPos/L/Z
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 0
+    name: EasyCarrySystem/DataWrite/Item/Position/L
+    source: 
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
+--- !u!1102 &720000011
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sample_A
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 720000014}
+  - {fileID: 720000015}
+  m_StateMachineBehaviours:
+  - {fileID: 720000016}
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &720000012
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sample_B
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 720000017}
+  - {fileID: 720000018}
+  m_StateMachineBehaviours:
+  - {fileID: 720000019}
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &720000013
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Commit
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 720000020}
+  m_StateMachineBehaviours:
+  - {fileID: 720000021}
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1101 &720000014
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000013}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!1101 &720000015
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000012}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.05
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000016
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/X
+    source: Hand/R/Raw_SenderLocalPositionX
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/Y
+    source: Hand/R/Raw_SenderLocalPositionY
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/Z
+    source: Hand/R/Raw_SenderLocalPositionZ
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
+--- !u!1101 &720000017
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000013}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!1101 &720000018
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000011}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.05
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000019
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/X
+    source: Hand/R/Raw_SenderLocalPositionX
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/Y
+    source: Hand/R/Raw_SenderLocalPositionY
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  - type: 3
+    name: EasyCarrySystem/Cache/Item/ThrowPos/R/Z
+    source: Hand/R/Raw_SenderLocalPositionZ
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
+--- !u!1101 &720000020
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 2
+    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/Position/R
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 720000011}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!114 &720000021
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parameters:
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/R/X
+    source: EasyCarrySystem/Cache/Item/ThrowPos/R/X
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/R/Y
+    source: EasyCarrySystem/Cache/Item/ThrowPos/R/Y
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 3
+    name: EasyCarrySystem/Item/ThrowPos/R/Z
+    source: EasyCarrySystem/Cache/Item/ThrowPos/R/Z
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 1
+    sourceMin: -3
+    sourceMax: 3
+    destMin: 0
+    destMax: 1
+  - type: 0
+    name: EasyCarrySystem/DataWrite/Item/Position/R
+    source: 
+    value: 0
+    valueMin: 0
+    valueMax: 0
+    chance: 0
+    preventRepeats: 0
+    convertRange: 0
+    sourceMin: 0
+    sourceMax: 0
+    destMin: 0
+    destMax: 0
+  localOnly: 1
+  debugString: 
 --- !u!1107 &820406859713548845
 AnimatorStateMachine:
   serializedVersion: 6
@@ -1431,34 +1964,6 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 620, y: 100, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 710000011}
---- !u!1102 &1647980655542566699
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Throw_Write
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 401351099179876915}
-  m_StateMachineBehaviours:
-  - {fileID: 5322690256197867517}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1107 &1669283334695615254
 AnimatorStateMachine:
   serializedVersion: 6
@@ -1469,14 +1974,14 @@ AnimatorStateMachine:
   m_Name: ThrowPosR_Param
   m_ChildStates:
   - serializedVersion: 1
-    m_State: {fileID: -5757386896507142322}
-    m_Position: {x: 300, y: 100, z: 0}
+    m_State: {fileID: 720000011}
+    m_Position: {x: 300, y: 60, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: 2146074578942133564}
-    m_Position: {x: 600, y: 0, z: 0}
+    m_State: {fileID: 720000012}
+    m_Position: {x: 300, y: 160, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: 1647980655542566699}
-    m_Position: {x: 300, y: 0, z: 0}
+    m_State: {fileID: 720000013}
+    m_Position: {x: 650, y: 60, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -1486,139 +1991,7 @@ AnimatorStateMachine:
   m_EntryPosition: {x: 50, y: 120, z: 0}
   m_ExitPosition: {x: 620, y: 100, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -5757386896507142322}
---- !u!114 &1939062514125360736
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parameters:
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/L/X
-    source: Hand/L/Raw_SenderLocalPositionX
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/L/Y
-    source: Hand/L/Raw_SenderLocalPositionY
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/L/Z
-    source: Hand/L/Raw_SenderLocalPositionZ
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  localOnly: 1
-  debugString: 
---- !u!1102 &2146074578942133564
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: New State 0
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: -4746470609317664512}
-  m_StateMachineBehaviours:
-  - {fileID: 6436934880632437693}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1101 &3479108990598111899
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Dummy/AlwaysON
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 0}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 1
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &3875417725487585130
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Dummy/AlwaysON
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 0}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 1
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
+  m_DefaultState: {fileID: 720000011}
 --- !u!1107 &4402928421413460596
 AnimatorStateMachine:
   serializedVersion: 6
@@ -1647,135 +2020,3 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 620, y: 100, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 710000000}
---- !u!114 &5322690256197867517
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parameters:
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/R/X
-    source: Hand/R/Raw_SenderLocalPositionX
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/R/Y
-    source: Hand/R/Raw_SenderLocalPositionY
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  - type: 3
-    name: EasyCarrySystem/Item/ThrowPos/R/Z
-    source: Hand/R/Raw_SenderLocalPositionZ
-    value: 0.5
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 1
-    sourceMin: -3
-    sourceMax: 3
-    destMin: 0
-    destMax: 1
-  localOnly: 1
-  debugString: 
---- !u!1101 &5775130534044180248
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Dummy/AlwaysON
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: -8151842771358027527}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &5786841129503680500
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: EasyCarrySystem/DataWrite/Item/ThrowPos/L
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 0}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 1
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!114 &6436934880632437693
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -706344726, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parameters:
-  - type: 0
-    name: EasyCarrySystem/DataWrite/Item/ThrowPos/R
-    source: 
-    value: 0
-    valueMin: 0
-    valueMax: 0
-    chance: 0
-    preventRepeats: 0
-    convertRange: 0
-    sourceMin: 0
-    sourceMax: 0
-    destMin: 0
-    destMax: 0
-  localOnly: 1
-  debugString: 
