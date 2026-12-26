@@ -46,6 +46,19 @@ namespace Serre.EasyCarrySystem
     }
 
     [Serializable]
+    public struct EasyCarrySystemThrowColliderSettings
+    {
+        public bool Initialized;
+        public bool UseCapsule;
+        public Vector3 Position;
+        public Vector3 Rotation;
+        public Vector3 BoxSize;
+        public float Radius;
+        public float Height;
+        public int Direction;
+    }
+
+    [Serializable]
     public sealed class EasyCarrySystemItemSettings
     {
         public const int AttachPointCount = 9;
@@ -64,6 +77,7 @@ namespace Serre.EasyCarrySystem
         public int ReleaseModeDefault;
         public bool WorldFixedDefault;
         public bool ThrowDefault;
+        public EasyCarrySystemThrowColliderSettings ThrowCollider;
         public bool CanSwitchHandsDefault = true;
         public EasyCarrySystemGestureMask LeftHandGrabGestures = EasyCarrySystemGestureSettings.DefaultGrabGestures;
         public EasyCarrySystemGestureMask RightHandGrabGestures = EasyCarrySystemGestureSettings.DefaultGrabGestures;

@@ -178,7 +178,7 @@ namespace Serre.EasyCarrySystem.Editor
 
                 DrawReadOnlyReference("参照オブジェクト", targets.CIItemSize);
                 var editing = targets.CIItemSizeContactEditing;
-                if (DrawEditButton(
+                if (DrawEditButton(targets,
                         "当たり判定調整",
                         editing,
                         "アイテムの当たり判定位置、形状、サイズを調整します。"))
@@ -223,6 +223,7 @@ namespace Serre.EasyCarrySystem.Editor
                     EditorGUILayout.LabelField(label, EditorStyles.boldLabel);
                     var mirrorButtonStyle = EasyCarrySystemEditorSharedUtility.CreateReadableStyle(
                         EditorStyles.miniButton);
+                    using var disableMirror = new EditorGUI.DisabledScope(EasyCarrySystemEditorSharedUtility.AdjustmentBlocked(targets));
                     if (GUILayout.Button(new GUIContent(mirrorLabel,
                             "反対側の手の位置と回転をアバターRoot基準で反転し、この手へコピーします。"),
                             mirrorButtonStyle, GUILayout.Width(128f)))
@@ -241,7 +242,7 @@ namespace Serre.EasyCarrySystem.Editor
                 }
 
                 var editing = targets.GetAttachPointEditing(attachPointName);
-                if (DrawEditButton("位置調整", editing, "Scene上のギズモで手持ち位置を調整します。"))
+                if (DrawEditButton(targets, "位置調整", editing, "Scene上のギズモで手持ち位置を調整します。"))
                 {
                     ToggleAttachPointEdit(targets, attachPointName);
                     GUIUtility.ExitGUI();
@@ -332,7 +333,7 @@ namespace Serre.EasyCarrySystem.Editor
                         using (new EditorGUILayout.HorizontalScope())
                         {
                             GUILayout.Space(15f);
-                            if (DrawEditButton("位置調整", editing, "Scene上のギズモで装備位置を調整します。"))
+                            if (DrawEditButton(targets, "位置調整", editing, "Scene上のギズモで装備位置を調整します。"))
                             {
                                 ToggleAttachPointEdit(targets, attachPointName);
                                 GUIUtility.ExitGUI();
@@ -348,7 +349,7 @@ namespace Serre.EasyCarrySystem.Editor
             }
         }
 
-        private static bool DrawEditButton(string label, bool editing, string tooltip)
+        private static bool DrawEditButton(EasyCarrySystemItemReference targets, string label, bool editing, string tooltip)
         {
             var previousColor = GUI.color;
             if (editing)
@@ -356,7 +357,9 @@ namespace Serre.EasyCarrySystem.Editor
                 GUI.color = new Color(0.55f, 1f, 0.55f);
             }
 
-            var clicked = GUILayout.Button(new GUIContent(label, tooltip), GUILayout.Height(22f));
+            bool clicked;
+            using (new EditorGUI.DisabledScope(EasyCarrySystemEditorSharedUtility.AdjustmentBlocked(targets, editing)))
+                clicked = GUILayout.Button(new GUIContent(label, tooltip), GUILayout.Height(22f));
             GUI.color = previousColor;
             return clicked;
         }

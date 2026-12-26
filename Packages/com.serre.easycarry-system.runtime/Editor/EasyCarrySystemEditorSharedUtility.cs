@@ -23,6 +23,23 @@ namespace Serre.EasyCarrySystem.Editor
         private const string FallbackLogoRelativePath = "Editor/Images/EasyCarrySystem_Logo.png";
         private const string ComponentIconRelativePath = "Editor/Images/EasyCarrySystem_Icon.png";
         private const string ItemReferenceScriptRelativePath = "Runtime/EasyCarrySystemItemReference.cs";
+        // The throw handles belong to one inspector, but the lock applies to all views of the item.
+        private static readonly HashSet<EasyCarrySystemItemReference> ThrowEditors =
+            new HashSet<EasyCarrySystemItemReference>();
+
+        internal static void SetThrowEditing(EasyCarrySystemItemReference item, bool active)
+        {
+            if (active) ThrowEditors.Add(item);
+            else ThrowEditors.Remove(item);
+        }
+
+        internal static bool AdjustmentBlocked(EasyCarrySystemItemReference item, bool current = false)
+        {
+            return !current && (ThrowEditors.Contains(item) || item.AnyAttachPointEditing()
+                || item.CIItemSizeEditing || item.CIItemSizeContactEditing
+                || item.CIInputContactEditing || item.CIOutputContactEditing || item.AnyContactEditing());
+        }
+
         private static Texture2D runtimeLogo;
         private static Texture2D authoringLogo;
         private static Texture2D easyCarrySystemComponentIcon;

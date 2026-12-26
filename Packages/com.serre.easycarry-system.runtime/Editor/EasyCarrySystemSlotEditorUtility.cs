@@ -353,6 +353,7 @@ namespace Serre.EasyCarrySystem.Editor
             else
             {
                 CaptureAndStoreSettings(targets);
+                SyncThrowAvailability(targets, GetReleaseModeDefault(targets), false);
             }
         }
         internal static EasyCarrySystemItemSettings CaptureSnapshot(EasyCarrySystemItemReference targets)
@@ -370,6 +371,7 @@ namespace Serre.EasyCarrySystem.Editor
                 Initialized = true,
                 ReleaseModeInitialized = targets.ItemSettings.ReleaseModeInitialized,
                 ReleaseModeDefault = targets.ItemSettings.ReleaseModeDefault,
+                ThrowCollider = targets.ItemSettings.ThrowCollider,
                 NumberedAttachPointOrder = targets.GetNumberedAttachPointOrder(),
             };
             for (var i = 0; i < AttachPointNames.Length; i++)
@@ -498,6 +500,8 @@ namespace Serre.EasyCarrySystem.Editor
 
             serializedTargets.ApplyModifiedPropertiesWithoutUndo();
             RestoreOptionDefaults(targets, snapshot);
+            if (snapshot.ThrowCollider.Initialized)
+                ApplyThrowCollider(targets, snapshot.ThrowCollider, false);
             EasyCarrySystemGestureCheckerEditorUtility.ApplyStoredGestureSettings(
                 EasyCarrySystemGestureCheckerEditorUtility.FindSettingsFor(targets),
                 snapshot.LeftHandGrabGestures,
@@ -514,6 +518,99 @@ namespace Serre.EasyCarrySystem.Editor
         }
 
         // Inspector reads must not modify prefabs. Commit migration on capture/restore.
+        internal const int ThrowReleaseMode = 2;
+
+        internal static void SyncThrowAvailability(EasyCarrySystemItemReference item, int mode, bool recordUndo)
+        {
+            if (item == null || item.EasyCarrySystemRoot == null) return;
+            bool throwing = mode == ThrowReleaseMode;
+
+            void SetIncluded(Transform child, bool included, bool collider)
+            {
+                if (child == null) return;
+                var obj = child.gameObject;
+                var tag = included ? "Untagged" : "EditorOnly";
+                if (obj.CompareTag(tag) && (!collider || obj.activeSelf == included)) return;
+                if (recordUndo) Undo.RecordObject(obj, "Set Easy Carry System Throw Availability");
+                obj.tag = tag;
+                if (collider) obj.SetActive(included);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+                EditorUtility.SetDirty(obj);
+            }
+
+            if (EasyCarrySystemEditorSharedUtility.EnsureMenuObjectReferences(item))
+                SetIncluded(item.MenuSettingsRoot.Find("手を離した時の設定/投擲"), throwing, false);
+
+            // The animator and constraint reference CI_ItemCollider itself. Keep its transform.
+            var root = FindThrowCollider(item);
+            if (root == null) return;
+            var useCapsule = item.ItemSettings.ThrowCollider.UseCapsule;
+            SetIncluded(root.Find("Box"), throwing && !useCapsule, true);
+            SetIncluded(root.Find("Capsule"), throwing && useCapsule, true);
+        }
+
+        internal static Transform FindThrowCollider(EasyCarrySystemItemReference item)
+        {
+            return item.EasyCarrySystemRoot == null ? null
+                : item.EasyCarrySystemRoot.Find("CarryItem/CI_MainConst/CI_Contacts/CI_ItemCollider");
+        }
+
+        internal static EasyCarrySystemThrowColliderSettings GetThrowColliderSettings(
+            EasyCarrySystemItemReference item, BoxCollider box, CapsuleCollider capsule)
+        {
+            var settings = item.ItemSettings.ThrowCollider;
+            if (settings.Initialized) return settings;
+
+            var current = capsule.gameObject.activeSelf ? (Collider)capsule : box;
+            var t = current.transform;
+            var center = current == box ? box.center : capsule.center;
+            return new EasyCarrySystemThrowColliderSettings
+            {
+                Initialized = true,
+                UseCapsule = current == capsule,
+                Position = t.localPosition + t.localRotation * Vector3.Scale(center, t.localScale),
+                Rotation = t.localEulerAngles,
+                BoxSize = box.size,
+                Radius = capsule.radius,
+                Height = capsule.height,
+                Direction = capsule.direction
+            };
+        }
+
+        internal static void ApplyThrowCollider(EasyCarrySystemItemReference item,
+            EasyCarrySystemThrowColliderSettings settings, bool recordUndo)
+        {
+            var root = FindThrowCollider(item);
+            var box = root?.Find("Box")?.GetComponent<BoxCollider>();
+            var capsule = root?.Find("Capsule")?.GetComponent<CapsuleCollider>();
+            if (box == null || capsule == null) return;
+
+            if (recordUndo)
+                Undo.RecordObjects(new Object[] { item, box, capsule, box.transform, capsule.transform }, "Edit Easy Carry System Throw Collider");
+
+            void Configure(Collider collider)
+            {
+                var t = collider.transform;
+                t.localPosition = settings.Position;
+                t.localRotation = Quaternion.Euler(settings.Rotation);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(collider);
+            }
+
+            box.center = Vector3.zero;
+            box.size = settings.BoxSize;
+            capsule.center = Vector3.zero;
+            capsule.direction = settings.Direction;
+            capsule.radius = settings.Radius;
+            capsule.height = settings.Height;
+            Configure(box);
+            Configure(capsule);
+            item.ItemSettings.ThrowCollider = settings;
+            SyncThrowAvailability(item, GetReleaseModeDefault(item), recordUndo);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(item);
+            EditorUtility.SetDirty(item);
+        }
+
         internal static int GetReleaseModeDefault(EasyCarrySystemItemReference targets)
         {
             var settings = targets.ItemSettings;
@@ -555,6 +652,7 @@ namespace Serre.EasyCarrySystem.Editor
             parameters.parameters[index] = parameter;
             targets.ItemSettings.ReleaseModeDefault = mode;
             targets.ItemSettings.ReleaseModeInitialized = true;
+            SyncThrowAvailability(targets, mode, true);
             PrefabUtility.RecordPrefabInstancePropertyModifications(parameters);
             PrefabUtility.RecordPrefabInstancePropertyModifications(targets);
             EditorUtility.SetDirty(parameters);
