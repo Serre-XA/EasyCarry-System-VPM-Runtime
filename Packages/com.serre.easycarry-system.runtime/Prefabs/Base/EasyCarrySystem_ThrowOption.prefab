@@ -579,7 +579,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/L/X
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/L/X
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -593,7 +593,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/L/Y
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/L/Y
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -607,7 +607,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/L/Z
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/L/Z
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -621,7 +621,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/R/X
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/R/X
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -635,7 +635,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/R/Y
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/R/Y
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -649,7 +649,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowPos/R/Z
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowPos/R/Z
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -663,7 +663,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/L/X
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/L/X
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -677,7 +677,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/L/Y
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/L/Y
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -691,7 +691,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/L/Z
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/L/Z
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -705,7 +705,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/R/X
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/R/X
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -719,7 +719,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/R/Y
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/R/Y
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -733,7 +733,7 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/LocalMotionTime/Item/ThrowVel/R/Z
+  - nameOrPrefix: EasyCarrySystem/SyncIndex/Item/ThrowVel/R/Z
     remapTo:
     internalParameter: 0
     isPrefix: 0
@@ -931,174 +931,6 @@ MonoBehaviour:
     m_overrideAnimatorDefaults: 0
   - nameOrPrefix: Hand/R/Raw_SenderVelocityZ
     remapTo: 
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/L/X
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/L/Y
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/L/Z
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/R/X
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/R/Y
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowPos/R/Z
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/L/X
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/L/Y
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/L/Z
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/R/X
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/R/Y
-    remapTo:
-    internalParameter: 0
-    isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: EasyCarrySystem/AAP/Item/ThrowVel/R/Z
-    remapTo:
     internalParameter: 0
     isPrefix: 0
     syncType: 0
