@@ -256,6 +256,74 @@ namespace Serre.EasyCarrySystem.Editor
             EditorGUILayout.Space(2f);
         }
 
+        private static GameObject throwOptionPrefab;
+
+        private static RuntimeAnimatorController GetThrowOptionController()
+        {
+            if (throwOptionPrefab == null)
+            {
+                var path = EasyCarrySystemPackageAssets.GetAssetPath("Prefabs/Base/EasyCarrySystem_ThrowOption.prefab");
+                throwOptionPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            }
+
+            var source = throwOptionPrefab != null ? throwOptionPrefab.GetComponent<ModularAvatarMergeAnimator>() : null;
+            return source != null ? source.animator : null;
+        }
+
+        internal static bool HasThrowOption(Transform avatarRoot)
+        {
+            var controller = GetThrowOptionController();
+            if (avatarRoot == null || controller == null)
+                return false;
+
+            foreach (var merge in avatarRoot.GetComponentsInChildren<ModularAvatarMergeAnimator>(true))
+            {
+                if (merge.animator == controller
+                    && !IsInEditorOnlyHierarchy(merge.transform, avatarRoot)
+                    && EasyCarrySystemGestureCheckerEditorUtility.ResolveAvatarRoot(merge.transform) == avatarRoot)
+                    return true;
+            }
+
+            return false;
+        }
+
+        internal static void DrawMissingThrowOptionSection(EasyCarrySystemItemReference targets)
+        {
+            if (GetEditorOnlyState(targets) == EasyCarrySystemEditorOnlyState.Both)
+                return;
+
+            var avatarRoot = EasyCarrySystemSetupEditorUtility.IsUnderAvatar(targets.gameObject)
+                ? EasyCarrySystemGestureCheckerEditorUtility.ResolveAvatarRoot(targets.transform) : null;
+            if (HasThrowOption(avatarRoot))
+                return;
+
+            if (GetThrowOptionController() == null)
+            {
+                EditorGUILayout.HelpBox("ThrowOptionのPrefabまたはAnimatorが見つかりません。", MessageType.Error);
+                return;
+            }
+
+            EditorGUILayout.HelpBox(
+                avatarRoot != null
+                    ? "このアバターに投擲に必要なThrowOptionがありません。ビルド前に生成してください。"
+                    : "ThrowOptionを生成するには、アイテムをVRC Avatar Descriptorが付いたアバターの子階層に配置してください。",
+                MessageType.Warning);
+            using (new EditorGUI.DisabledScope(Application.isPlaying || avatarRoot == null || !targets.gameObject.scene.IsValid()))
+            using (new HorizontalMarginScope())
+            {
+                if (!GUILayout.Button("ThrowOptionを生成"))
+                    return;
+
+                var instance = PrefabUtility.InstantiatePrefab(throwOptionPrefab, avatarRoot) as GameObject;
+                if (instance != null)
+                    Undo.RegisterCreatedObjectUndo(instance, "Create Easy Carry System ThrowOption");
+                else
+                    Debug.LogError("ThrowOptionを生成できませんでした。", targets);
+
+                GUIUtility.ExitGUI();
+            }
+        }
+
         internal static void DrawMissingMenuRootSection(EasyCarrySystemItemReference targets)
         {
             if (targets == null

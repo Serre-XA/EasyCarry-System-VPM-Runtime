@@ -93,6 +93,9 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
+            if (EasyCarrySystemSlotEditorUtility.GetReleaseModeDefault(targets) == EasyCarrySystemSlotEditorUtility.ThrowReleaseMode)
+                EasyCarrySystemEditorSharedUtility.DrawMissingThrowOptionSection(targets);
+
             EditorGUI.BeginChangeCheck();
             EasyCarrySystemEditorSharedUtility.DrawEditorOnlyStateError(targets);
             EasyCarrySystemEditorSharedUtility.DrawDuplicateSlotError(targets);

@@ -86,6 +86,7 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
+            var throwOptionChecked = false;
             foreach (var target in targets)
             {
                 if (target == null)
@@ -94,6 +95,21 @@ namespace Serre.EasyCarrySystem.Editor
                 }
 
                 EasyCarrySystemSlotEditorUtility.ApplyStoredSettings(target, true);
+                if (!throwOptionChecked && EasyCarrySystemSlotEditorUtility.GetReleaseModeDefault(target)
+                    == EasyCarrySystemSlotEditorUtility.ThrowReleaseMode)
+                {
+                    if (!EasyCarrySystemEditorSharedUtility.HasThrowOption(avatarGameObject.transform))
+                    {
+                        ReportBuildError(
+                            $"「{target.name}」で投擲が有効ですが、アバター内にThrowOptionが見つかりません。\n"
+                            + "「アイテムの動作設定」から「ThrowOptionを生成」を押してから、再度ビルドしてください。",
+                            target);
+                        return;
+                    }
+
+                    throwOptionChecked = true;
+                }
+
                 var itemGestureSettings = EasyCarrySystemGestureCheckerEditorUtility.FindSettingsFor(target);
                 if (itemGestureSettings == null
                     || !EasyCarrySystemGestureCheckerEditorUtility.ApplyParameterDefaults(itemGestureSettings))
