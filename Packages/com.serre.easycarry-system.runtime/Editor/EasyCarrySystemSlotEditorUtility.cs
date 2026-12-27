@@ -241,6 +241,15 @@ namespace Serre.EasyCarrySystem.Editor
             Undo.IncrementCurrentGroup();
             var undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName($"Switch Easy Carry System Slot To {newSlot}");
+            var parent = oldRoot.transform.parent;
+            if (EasyCarrySystemSetupEditorUtility.IsUnderAvatar(itemReference.gameObject))
+            {
+                var avatarRoot = EasyCarrySystemGestureCheckerEditorUtility.ResolveAvatarRoot(itemReference.transform);
+                parent = EasyCarrySystemEditorSharedUtility.GetOrCreateSystemParent(avatarRoot);
+                if (parent == null)
+                    return;
+            }
+
             EasyCarrySystemEditorSharedUtility.PrepareForSlotReplacement(itemReference);
             var settings = CaptureSnapshot(itemReference);
 
@@ -265,6 +274,14 @@ namespace Serre.EasyCarrySystem.Editor
             newTransform.localRotation = oldTransform.localRotation;
             newTransform.localScale = oldTransform.localScale;
             newRoot.SetActive(oldRoot.activeSelf);
+            if (parent != oldTransform.parent)
+            {
+                // Copy the old local pose first, then preserve the world pose across parents.
+                if (EasyCarrySystemEditorSharedUtility.IsInEditorOnlyHierarchy(oldTransform, parent.parent))
+                    newRoot.tag = "EditorOnly";
+                newRoot.name = GameObjectUtility.GetUniqueNameForSibling(parent, oldRoot.name);
+                Undo.SetTransformParent(newTransform, parent, "Group Easy Carry System");
+            }
 
             var newCIRoot = FindChildRecursive(newTransform, "CI_Root");
             if (newCIRoot == null)

@@ -76,10 +76,10 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
-            Setup(itemObject, slot, itemObject.transform.parent);
+            Setup(itemObject, slot);
         }
 
-        private static void Setup(GameObject itemObject, int slot, Transform installParent)
+        private static void Setup(GameObject itemObject, int slot)
         {
             if (itemObject == null || Application.isPlaying)
             {
@@ -113,13 +113,7 @@ namespace Serre.EasyCarrySystem.Editor
 #endif
 
             var itemName = itemObject.name;
-            var itemTransform = itemObject.transform;
-            if (installParent != null && IsChildOf(installParent, itemTransform))
-            {
-                Debug.LogError("Install Root cannot be the item itself or a child of the item.", itemObject);
-                return;
-            }
-
+            var avatarRoot = EasyCarrySystemGestureCheckerEditorUtility.ResolveAvatarRoot(itemObject.transform);
             var prefabPath = EasyCarrySystemPackageAssets.GetAssetPath(
                 string.Format(PrefabRelativePathFormat, Mathf.Clamp(slot, 0, SlotCount - 1)));
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
@@ -133,9 +127,11 @@ namespace Serre.EasyCarrySystem.Editor
             var undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Setup Easy Carry System");
 
-            var instanceObject = (installParent != null
-                ? PrefabUtility.InstantiatePrefab(prefab, installParent)
-                : PrefabUtility.InstantiatePrefab(prefab, itemObject.scene)) as GameObject;
+            var installParent = EasyCarrySystemEditorSharedUtility.GetOrCreateSystemParent(avatarRoot);
+            if (installParent == null)
+                return;
+
+            var instanceObject = PrefabUtility.InstantiatePrefab(prefab, installParent) as GameObject;
             if (instanceObject == null)
             {
                 Debug.LogError($"Failed to instantiate Easy Carry System prefab: {prefabPath}", itemObject);
@@ -144,6 +140,8 @@ namespace Serre.EasyCarrySystem.Editor
 
             var instanceTransform = instanceObject.transform;
             instanceObject.name = GetGeneratedObjectName(instanceTransform.parent, itemName);
+            if (EasyCarrySystemEditorSharedUtility.IsInEditorOnlyHierarchy(itemObject.transform.parent, avatarRoot))
+                instanceObject.tag = "EditorOnly";
             Undo.RegisterCreatedObjectUndo(instanceObject, "Create Easy Carry System");
             instanceTransform.localPosition = Vector3.zero;
             instanceTransform.localRotation = Quaternion.identity;
@@ -393,6 +391,13 @@ namespace Serre.EasyCarrySystem.Editor
 
         private static bool RejectSetupInProtectedHierarchy(GameObject itemObject)
         {
+            if (itemObject != null && itemObject.name == EasyCarrySystemEditorSharedUtility.SystemParentName
+                && itemObject.transform.parent == EasyCarrySystemGestureCheckerEditorUtility.ResolveAvatarRoot(itemObject.transform))
+            {
+                Debug.LogWarning("EasyCarrySystemの共通親にはSetupできません。", itemObject);
+                return true;
+            }
+
             if (itemObject != null
                 && EasyCarrySystemGestureCheckerEditorUtility.IsMenuRootHierarchy(itemObject.transform))
             {

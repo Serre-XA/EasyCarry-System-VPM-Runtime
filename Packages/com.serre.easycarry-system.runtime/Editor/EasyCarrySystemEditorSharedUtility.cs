@@ -256,6 +256,29 @@ namespace Serre.EasyCarrySystem.Editor
             EditorGUILayout.Space(2f);
         }
 
+        internal const string SystemParentName = "EasyCarrySystem";
+
+        internal static Transform GetOrCreateSystemParent(Transform avatarRoot)
+        {
+            var existing = avatarRoot.Find(SystemParentName);
+            if (existing != null)
+            {
+                if (!existing.gameObject.activeSelf || existing.CompareTag("EditorOnly")
+                    || existing.GetComponents<Component>().Length != 1)
+                {
+                    Debug.LogError("アバター直下のEasyCarrySystemは、有効でEditorOnlyではないEmptyにしてください。", existing);
+                    return null;
+                }
+
+                return existing;
+            }
+
+            var container = new GameObject(SystemParentName);
+            container.transform.SetParent(avatarRoot, false);
+            Undo.RegisterCreatedObjectUndo(container, "Create Easy Carry System Parent");
+            return container.transform;
+        }
+
         private static GameObject throwOptionPrefab;
 
         private static RuntimeAnimatorController GetThrowOptionController()
@@ -314,7 +337,11 @@ namespace Serre.EasyCarrySystem.Editor
                 if (!GUILayout.Button("ThrowOptionを生成"))
                     return;
 
-                var instance = PrefabUtility.InstantiatePrefab(throwOptionPrefab, avatarRoot) as GameObject;
+                var parent = GetOrCreateSystemParent(avatarRoot);
+                if (parent == null)
+                    return;
+
+                var instance = PrefabUtility.InstantiatePrefab(throwOptionPrefab, parent) as GameObject;
                 if (instance != null)
                     Undo.RegisterCreatedObjectUndo(instance, "Create Easy Carry System ThrowOption");
                 else
@@ -448,7 +475,7 @@ namespace Serre.EasyCarrySystem.Editor
                 : EasyCarrySystemEditorOnlyState.None;
         }
 
-        private static bool IsInEditorOnlyHierarchy(Transform target, Transform avatarRoot)
+        internal static bool IsInEditorOnlyHierarchy(Transform target, Transform avatarRoot)
         {
             for (var current = target; current != null; current = current.parent)
             {

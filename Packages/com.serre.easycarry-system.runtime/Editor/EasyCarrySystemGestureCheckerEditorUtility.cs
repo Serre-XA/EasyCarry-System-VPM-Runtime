@@ -121,7 +121,11 @@ namespace Serre.EasyCarrySystem.Editor
                 return null;
             }
 
-            var instance = PrefabUtility.InstantiatePrefab(prefab, avatarRoot) as GameObject;
+            var parent = EasyCarrySystemEditorSharedUtility.GetOrCreateSystemParent(avatarRoot);
+            if (parent == null)
+                return null;
+
+            var instance = PrefabUtility.InstantiatePrefab(prefab, parent) as GameObject;
             if (instance == null)
             {
                 Debug.LogError("Failed to instantiate the shared Easy Carry System menu root.", targets);
