@@ -180,7 +180,14 @@ namespace Serre.EasyCarrySystem.Editor
             EditorUtility.SetDirty(itemReference);
 
 #if VRC_SDK_VRCSDK3
-            SetupItemConstraints(itemObject, ciRoot);
+            var parentSource = EasyCarrySystemSlotEditorUtility.ResolveItemParentSource(ciRoot, itemReference.ItemSettings.AllowOtherGrab);
+            if (parentSource == null)
+            {
+                Debug.LogError("他者保持に必要なOtherGrab_Positionがありません。", itemObject);
+                Undo.RevertAllDownToGroup(undoGroup);
+                return;
+            }
+            SetupItemConstraints(itemObject, ciRoot, parentSource);
 #else
             Debug.LogError("VRC SDK was not found, so the Easy Carry System constraints could not be created.", itemObject);
             Undo.RevertAllDownToGroup(undoGroup);
@@ -264,6 +271,13 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
+            var parentSource = EasyCarrySystemSlotEditorUtility.ResolveItemParentSource(source, target.ItemSettings.AllowOtherGrab);
+            if (missingParent && parentSource == null)
+            {
+                Debug.LogError("必須Constraintを再生成できません。OtherGrab_Positionが見つかりません。", target);
+                return;
+            }
+
             Undo.IncrementCurrentGroup();
             var group = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Restore Easy Carry System Constraints");
@@ -273,7 +287,7 @@ namespace Serre.EasyCarrySystem.Editor
             {
                 if (missingParent)
                 {
-                    ConfigureItemParentConstraint(Undo.AddComponent<VRCParentConstraint>(target.gameObject), source);
+                    ConfigureItemParentConstraint(Undo.AddComponent<VRCParentConstraint>(target.gameObject), parentSource);
                 }
                 if (missingScale)
                 {
@@ -298,7 +312,7 @@ namespace Serre.EasyCarrySystem.Editor
         }
 
 #if VRC_SDK_VRCSDK3
-        private static void SetupItemConstraints(GameObject itemObject, Transform ciRoot)
+        private static void SetupItemConstraints(GameObject itemObject, Transform ciRoot, Transform parentSource)
         {
             var itemTransform = itemObject.transform;
             var originalLocalScale = itemTransform.localScale;
@@ -311,17 +325,17 @@ namespace Serre.EasyCarrySystem.Editor
 
             var parentConstraint = itemObject.GetComponent<VRCParentConstraint>()
                 ?? Undo.AddComponent<VRCParentConstraint>(itemObject);
-            ConfigureItemParentConstraint(parentConstraint, ciRoot);
+            ConfigureItemParentConstraint(parentConstraint, parentSource);
 
             var scaleConstraint = itemObject.GetComponent<VRCScaleConstraint>()
                 ?? Undo.AddComponent<VRCScaleConstraint>(itemObject);
             ConfigureItemScaleConstraint(scaleConstraint, ciRoot, originalLocalScale);
         }
 
-        private static void ConfigureItemParentConstraint(VRCParentConstraint parentConstraint, Transform ciRoot)
+        private static void ConfigureItemParentConstraint(VRCParentConstraint parentConstraint, Transform parentSource)
         {
             Undo.RecordObject(parentConstraint, "Configure Easy Carry System Parent Constraint");
-            ConfigureConstraintSource(parentConstraint, ciRoot);
+            ConfigureConstraintSource(parentConstraint, parentSource);
             parentConstraint.PositionAtRest = Vector3.zero;
             parentConstraint.RotationAtRest = Vector3.zero;
             parentConstraint.AffectsPositionX = true;

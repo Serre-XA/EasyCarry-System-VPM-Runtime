@@ -125,9 +125,9 @@ namespace Serre.EasyCarrySystem.Editor
                     "AP_00",
                     false);
                 EasyCarrySystemEditorSharedUtility.PrepareForAvatarBuild(target);
-                if (target.ItemSettings.AllowOtherGrab && !PrepareOtherGrab(target))
+                if (!PrepareOtherGrab(target))
                 {
-                    ReportBuildError($"「{target.name}」の他人による保持に必要なPhysBoneまたは先端がありません。ECSのPrefabを確認してください。", target);
+                    ReportBuildError($"「{target.name}」の他人による保持に必要なPhysBone、先端、またはPosition Constraintの参照が正しくありません。ECSのPrefabを確認してください。", target);
                     return;
                 }
             }
@@ -158,32 +158,28 @@ namespace Serre.EasyCarrySystem.Editor
 
         private static bool PrepareOtherGrab(EasyCarrySystemItemReference target)
         {
+            var contacts = target.EasyCarrySystemRoot.Find("CarryItem/CI_MainConst/CI_Contacts");
+            var tracking = contacts != null ? contacts.GetComponent<VRCPositionConstraint>() : null;
+            if (!target.ItemSettings.AllowOtherGrab)
+            {
+                // CI_Contacts itself is still required for normal pickup.
+                if (tracking != null)
+                    Object.DestroyImmediate(tracking);
+                return true;
+            }
+
             var root = EasyCarrySystemSlotEditorUtility.FindOtherGrabRoot(target);
             var tip = root != null ? root.Find("OtherGrab_Target") : null;
+            var output = root != null ? root.parent.Find("OtherGrab_Position") : null;
             if (tip == null || !tip.gameObject.activeSelf || tip.CompareTag("EditorOnly")
                 || !root.TryGetComponent<VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone>(out var bone)
-                || !bone.enabled)
+                || !bone.enabled || output == null || !output.gameObject.activeSelf || output.CompareTag("EditorOnly")
+                || !output.TryGetComponent<VRCPositionConstraint>(out var position)
+                || !position.enabled || position.Sources.Count < 1 || position.Sources[0].SourceTransform != tip
+                || tracking == null || !tracking.enabled || tracking.Sources.Count < 2
+                || tracking.Sources[0].SourceTransform != contacts.parent || tracking.Sources[1].SourceTransform != output)
                 return false;
 
-            // Only the build copy uses the moving position. Rotation and scale stay relative to CI_Root.
-            var output = new GameObject("OtherGrab_Position").transform;
-            output.SetParent(root.parent, false);
-            var position = output.gameObject.AddComponent<VRCPositionConstraint>();
-            position.Sources.Clear();
-            position.Sources.Add(new VRCConstraintSource(tip, 1f));
-            position.PositionAtRest = Vector3.zero;
-            position.PositionOffset = Vector3.zero;
-            position.AffectsPositionX = position.AffectsPositionY = position.AffectsPositionZ = true;
-            position.GlobalWeight = 1f;
-            position.Locked = true;
-            position.IsActive = true;
-            position.ApplyConfigurationChanges();
-
-            var parent = target.GetComponent<VRCParentConstraint>();
-            var source = parent.Sources[0];
-            source.SourceTransform = output;
-            parent.Sources[0] = source;
-            parent.ApplyConfigurationChanges();
             return true;
         }
 
@@ -322,9 +318,10 @@ namespace Serre.EasyCarrySystem.Editor
                     continue;
                 }
 
+                var parentSource = EasyCarrySystemSlotEditorUtility.ResolveItemParentSource(ciRoot, target.ItemSettings.AllowOtherGrab);
                 ValidateItemConstraintSource<VRCParentConstraint>(
                     target,
-                    ciRoot,
+                    parentSource,
                     "VRC Parent Constraint",
                     avatarGameObject.transform,
                     invalidPaths);
@@ -378,7 +375,7 @@ namespace Serre.EasyCarrySystem.Editor
             where TConstraint : VRCConstraintBase
         {
             var constraint = target.GetComponent<TConstraint>();
-            if (constraint != null && constraint.Sources.Count > 0
+            if (expectedSource != null && constraint != null && constraint.Sources.Count > 0
                 && constraint.Sources[0].SourceTransform == expectedSource)
             {
                 return;
@@ -387,7 +384,8 @@ namespace Serre.EasyCarrySystem.Editor
             var itemPath = AnimationUtility.CalculateTransformPath(
                 target.transform,
                 avatarTransform);
-            invalidPaths.Add($"{itemPath}: {constraintName}のCI_Root参照が正しくありません");
+            var sourceName = expectedSource != null ? expectedSource.name : "OtherGrab_Position";
+            invalidPaths.Add($"{itemPath}: {constraintName}の{sourceName}参照が正しくありません。アイテムのInspectorで設定を確認してください。");
         }
 
         private static void AddInvalidBoneProxy(

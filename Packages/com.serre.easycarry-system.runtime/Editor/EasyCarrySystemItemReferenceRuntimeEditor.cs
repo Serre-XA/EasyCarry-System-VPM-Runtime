@@ -30,6 +30,7 @@ namespace Serre.EasyCarrySystem.Editor
 
             if (target is EasyCarrySystemItemReference targets)
             {
+                EasyCarrySystemSlotEditorUtility.MigrateOtherGrabSource(targets);
                 EasyCarrySystemEditorSharedUtility.EnsureNumberedAttachPointListInitialized(targets);
                 EasyCarrySystemEditorSharedUtility.SyncNumberedAttachPointAvailability(targets, false);
                 EasyCarrySystemEditorSharedUtility.SyncAllAttachmentMethodComponents(targets, false);

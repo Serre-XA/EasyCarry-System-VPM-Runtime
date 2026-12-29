@@ -284,9 +284,10 @@ namespace Serre.EasyCarrySystem.Editor
             }
 
             var newCIRoot = FindChildRecursive(newTransform, "CI_Root");
-            if (newCIRoot == null)
+            var newParentSource = ResolveItemParentSource(newCIRoot, settings.AllowOtherGrab);
+            if (newParentSource == null)
             {
-                Debug.LogError("CI_Root was not found in the replacement Easy Carry System prefab.", itemReference);
+                Debug.LogError("スロット変更先のPrefabにCI_RootまたはOtherGrab_Positionがありません。", itemReference);
                 Undo.RevertAllDownToGroup(undoGroup);
                 return;
             }
@@ -297,7 +298,10 @@ namespace Serre.EasyCarrySystem.Editor
             RestoreSnapshot(itemReference, settings, true);
             EasyCarrySystemEditorSharedUtility.ResetMenuDisplayName(itemReference);
             EasyCarrySystemEditorSharedUtility.SyncNumberedAttachPointAvailability(itemReference, false);
-            RetargetItem(itemReference, newCIRoot);
+#if VRC_SDK_VRCSDK3
+            RetargetConstraint(itemReference.GetComponent<VRCParentConstraint>(), newParentSource);
+            RetargetConstraint(itemReference.GetComponent<VRCScaleConstraint>(), newCIRoot);
+#endif
 
             PrefabUtility.RecordPrefabInstancePropertyModifications(newRoot);
             PrefabUtility.RecordPrefabInstancePropertyModifications(newTransform);
@@ -308,11 +312,24 @@ namespace Serre.EasyCarrySystem.Editor
             Selection.activeObject = itemReference.gameObject;
         }
 
-        private static void RetargetItem(EasyCarrySystemItemReference itemReference, Transform newCIRoot)
+        internal static Transform ResolveItemParentSource(Transform ciRoot, bool allowOtherGrab)
+        {
+            return allowOtherGrab && ciRoot != null ? ciRoot.Find("OtherGrab_Position") : ciRoot;
+        }
+
+        internal static void MigrateOtherGrabSource(EasyCarrySystemItemReference item)
         {
 #if VRC_SDK_VRCSDK3
-            RetargetConstraint(itemReference.GetComponent<VRCParentConstraint>(), newCIRoot);
-            RetargetConstraint(itemReference.GetComponent<VRCScaleConstraint>(), newCIRoot);
+            if (Application.isPlaying || EditorUtility.IsPersistent(item) || !item.gameObject.scene.IsValid()
+                || item.EasyCarrySystemRoot == null || !item.ItemSettings.AllowOtherGrab)
+                return;
+
+            // Only migrate the old CI_Root binding. Leave unrelated references for validation.
+            var ciRoot = FindChildRecursive(item.EasyCarrySystemRoot, "CI_Root");
+            var parent = item.GetComponent<VRCParentConstraint>();
+            if (ciRoot != null && parent != null && parent.Sources.Count > 0
+                && parent.Sources[0].SourceTransform == ciRoot && ResolveItemParentSource(ciRoot, true) != null)
+                SetOtherGrab(item, true, true);
 #endif
         }
 
@@ -370,6 +387,7 @@ namespace Serre.EasyCarrySystem.Editor
             else
             {
                 CaptureAndStoreSettings(targets);
+                ApplyOtherGrabAvailability(targets, targets.ItemSettings.AllowOtherGrab, false);
                 SyncThrowAvailability(targets, GetReleaseModeDefault(targets), false);
             }
         }
@@ -476,7 +494,8 @@ namespace Serre.EasyCarrySystem.Editor
             }
 
             snapshot.EnsureInitialized();
-            SetOtherGrab(targets, snapshot.AllowOtherGrab, false);
+            targets.ItemSettings.AllowOtherGrab = snapshot.AllowOtherGrab;
+            ApplyOtherGrabAvailability(targets, snapshot.AllowOtherGrab, false);
             // Older snapshots have no radius. Keep the prefab value in that case.
             if (snapshot.OtherGrabRadius > 0f)
                 SetOtherGrabRadius(targets, snapshot.OtherGrabRadius, false);
@@ -584,6 +603,14 @@ namespace Serre.EasyCarrySystem.Editor
 
         internal static void SetOtherGrab(EasyCarrySystemItemReference item, bool enabled, bool recordUndo)
         {
+            var ciRoot = FindChildRecursive(item.EasyCarrySystemRoot, "CI_Root");
+            var source = ResolveItemParentSource(ciRoot, enabled);
+            if (source == null)
+            {
+                Debug.LogError("CI_RootまたはOtherGrab_Positionが見つからないため、他者保持を切り替えられません。", item);
+                return;
+            }
+
             if (recordUndo)
                 Undo.RecordObject(item, "Change Easy Carry System Other Grab");
             item.ItemSettings.AllowOtherGrab = enabled;
@@ -593,7 +620,34 @@ namespace Serre.EasyCarrySystem.Editor
                 PrefabUtility.RecordPrefabInstancePropertyModifications(item);
             }
 
+            ApplyOtherGrabAvailability(item, enabled, recordUndo);
+#if VRC_SDK_VRCSDK3
+            RetargetConstraint(item.GetComponent<VRCParentConstraint>(), source);
+#endif
+        }
+
+        private static void ApplyOtherGrabAvailability(EasyCarrySystemItemReference item, bool enabled, bool recordUndo)
+        {
             var root = FindOtherGrabRoot(item);
+            if (root == null) return;
+            SetGrabObjectEnabled(root, enabled, recordUndo);
+            SetGrabObjectEnabled(root.parent.Find("OtherGrab_Position"), enabled, recordUndo);
+#if VRC_SDK_VRCSDK3
+            var contacts = item.EasyCarrySystemRoot.Find("CarryItem/CI_MainConst/CI_Contacts");
+            var constraint = contacts != null ? contacts.GetComponent<VRCPositionConstraint>() : null;
+            if (constraint != null && constraint.enabled != enabled)
+            {
+                if (recordUndo)
+                    Undo.RecordObject(constraint, "Change Easy Carry System Contact Tracking");
+                constraint.enabled = enabled;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(constraint);
+                EditorUtility.SetDirty(constraint);
+            }
+#endif
+        }
+
+        private static void SetGrabObjectEnabled(Transform root, bool enabled, bool recordUndo)
+        {
             if (root == null) return;
             var obj = root.gameObject;
             var tag = enabled ? "Untagged" : "EditorOnly";
