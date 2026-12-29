@@ -388,6 +388,8 @@ namespace Serre.EasyCarrySystem.Editor
                 Initialized = true,
                 ReleaseModeInitialized = targets.ItemSettings.ReleaseModeInitialized,
                 ReleaseModeDefault = targets.ItemSettings.ReleaseModeDefault,
+                AllowOtherGrab = targets.ItemSettings.AllowOtherGrab,
+                OtherGrabRadius = GetOtherGrabRadius(targets) ?? targets.ItemSettings.OtherGrabRadius,
                 ThrowCollider = targets.ItemSettings.ThrowCollider,
                 NumberedAttachPointOrder = targets.GetNumberedAttachPointOrder(),
             };
@@ -474,6 +476,10 @@ namespace Serre.EasyCarrySystem.Editor
             }
 
             snapshot.EnsureInitialized();
+            SetOtherGrab(targets, snapshot.AllowOtherGrab, false);
+            // Older snapshots have no radius. Keep the prefab value in that case.
+            if (snapshot.OtherGrabRadius > 0f)
+                SetOtherGrabRadius(targets, snapshot.OtherGrabRadius, false);
             targets.SetNumberedAttachPointOrder(snapshot.NumberedAttachPointOrder);
             EasyCarrySystemEditorSharedUtility.EnsureMenuObjectReferences(targets);
             for (var i = 0; i < AttachPointNames.Length; i++)
@@ -535,6 +541,71 @@ namespace Serre.EasyCarrySystem.Editor
         }
 
         // Inspector reads must not modify prefabs. Commit migration on capture/restore.
+        internal static Transform FindOtherGrabRoot(EasyCarrySystemItemReference item)
+        {
+            return FindChildRecursive(item.EasyCarrySystemRoot, "CI_Root")?.Find("OtherGrab_Root");
+        }
+
+        internal static float? GetOtherGrabRadius(EasyCarrySystemItemReference item)
+        {
+#if VRC_SDK_VRCSDK3
+            var root = FindOtherGrabRoot(item);
+            if (root != null && root.TryGetComponent<VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone>(out var bone))
+                return bone.radius;
+#endif
+            return null;
+        }
+
+        internal static void SetOtherGrabRadius(EasyCarrySystemItemReference item, float radius, bool recordUndo)
+        {
+#if VRC_SDK_VRCSDK3
+            var root = FindOtherGrabRoot(item);
+            if (root == null || !root.TryGetComponent<VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone>(out var bone))
+                return;
+
+            radius = Mathf.Max(0.0001f, radius);
+            if (recordUndo)
+            {
+                Undo.RecordObject(item, "Change Easy Carry System Grab Radius");
+                Undo.RecordObject(bone, "Change Easy Carry System Grab Radius");
+            }
+            item.ItemSettings.OtherGrabRadius = radius;
+            if (recordUndo)
+            {
+                EditorUtility.SetDirty(item);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(item);
+            }
+            if (bone.radius == radius) return;
+            bone.radius = radius;
+            EditorUtility.SetDirty(bone);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(bone);
+#endif
+        }
+
+        internal static void SetOtherGrab(EasyCarrySystemItemReference item, bool enabled, bool recordUndo)
+        {
+            if (recordUndo)
+                Undo.RecordObject(item, "Change Easy Carry System Other Grab");
+            item.ItemSettings.AllowOtherGrab = enabled;
+            if (recordUndo)
+            {
+                EditorUtility.SetDirty(item);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(item);
+            }
+
+            var root = FindOtherGrabRoot(item);
+            if (root == null) return;
+            var obj = root.gameObject;
+            var tag = enabled ? "Untagged" : "EditorOnly";
+            if (obj.activeSelf == enabled && obj.CompareTag(tag)) return;
+            if (recordUndo)
+                Undo.RecordObject(obj, "Change Easy Carry System Other Grab");
+            obj.tag = tag;
+            obj.SetActive(enabled);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+            EditorUtility.SetDirty(obj);
+        }
+
         internal const int ThrowReleaseMode = 2;
 
         internal static void SyncThrowAvailability(EasyCarrySystemItemReference item, int mode, bool recordUndo)

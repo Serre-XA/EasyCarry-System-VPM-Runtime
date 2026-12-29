@@ -75,6 +75,8 @@ namespace Serre.EasyCarrySystem
         // Keep legacy defaults for migration of existing items.
         public bool ReleaseModeInitialized;
         public int ReleaseModeDefault;
+        public bool AllowOtherGrab;
+        public float OtherGrabRadius;
         public bool WorldFixedDefault;
         public bool ThrowDefault;
         public EasyCarrySystemThrowColliderSettings ThrowCollider;

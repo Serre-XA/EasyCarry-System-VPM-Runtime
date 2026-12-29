@@ -125,6 +125,11 @@ namespace Serre.EasyCarrySystem.Editor
                     "AP_00",
                     false);
                 EasyCarrySystemEditorSharedUtility.PrepareForAvatarBuild(target);
+                if (target.ItemSettings.AllowOtherGrab && !PrepareOtherGrab(target))
+                {
+                    ReportBuildError($"「{target.name}」の他人による保持に必要なPhysBoneまたは先端がありません。ECSのPrefabを確認してください。", target);
+                    return;
+                }
             }
 
             // Re-resolve after all settings have been restored, including Play Mode builds.
@@ -149,6 +154,37 @@ namespace Serre.EasyCarrySystem.Editor
                     Object.DestroyImmediate(settings);
                 }
             }
+        }
+
+        private static bool PrepareOtherGrab(EasyCarrySystemItemReference target)
+        {
+            var root = EasyCarrySystemSlotEditorUtility.FindOtherGrabRoot(target);
+            var tip = root != null ? root.Find("OtherGrab_Target") : null;
+            if (tip == null || !tip.gameObject.activeSelf || tip.CompareTag("EditorOnly")
+                || !root.TryGetComponent<VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone>(out var bone)
+                || !bone.enabled)
+                return false;
+
+            // Only the build copy uses the moving position. Rotation and scale stay relative to CI_Root.
+            var output = new GameObject("OtherGrab_Position").transform;
+            output.SetParent(root.parent, false);
+            var position = output.gameObject.AddComponent<VRCPositionConstraint>();
+            position.Sources.Clear();
+            position.Sources.Add(new VRCConstraintSource(tip, 1f));
+            position.PositionAtRest = Vector3.zero;
+            position.PositionOffset = Vector3.zero;
+            position.AffectsPositionX = position.AffectsPositionY = position.AffectsPositionZ = true;
+            position.GlobalWeight = 1f;
+            position.Locked = true;
+            position.IsActive = true;
+            position.ApplyConfigurationChanges();
+
+            var parent = target.GetComponent<VRCParentConstraint>();
+            var source = parent.Sources[0];
+            source.SourceTransform = output;
+            parent.Sources[0] = source;
+            parent.ApplyConfigurationChanges();
+            return true;
         }
 
         private static bool ValidateEditorOnlyStates(
