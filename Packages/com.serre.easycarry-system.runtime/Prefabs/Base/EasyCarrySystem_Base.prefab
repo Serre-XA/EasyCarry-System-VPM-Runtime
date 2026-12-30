@@ -648,7 +648,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   isAnimated: 0
   resetWhenDisabled: 1
-  parameter: OtherGrab
+  parameter: 
   showGizmos: 1
   boneOpacity: 0.5
   limitOpacity: 0.5
@@ -1243,8 +1243,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _modularAvatarVersionTag:
-    UpdatedAtVersion: 1.19.0
-    MinimumVersion: 1.19.0
+    UpdatedAtVersion: 1.20.2
+    MinimumVersion: 1.20.0
   parameters:
   - nameOrPrefix: AttachPoint/00/ItemAttached
     remapTo: 
@@ -2244,20 +2244,6 @@ MonoBehaviour:
     remapTo: 
     internalParameter: 0
     isPrefix: 0
-    syncType: 0
-    localOnly: 0
-    bitWidth: 0
-    representation: 0
-    useCustomLerpDuration: 0
-    customLerpDuration: 0
-    defaultValue: 0
-    saved: 0
-    hasExplicitDefaultValue: 0
-    m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: OtherGrab
-    remapTo: 
-    internalParameter: 1
-    isPrefix: 1
     syncType: 0
     localOnly: 0
     bitWidth: 0
