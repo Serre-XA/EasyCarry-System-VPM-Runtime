@@ -408,6 +408,7 @@ namespace Serre.EasyCarrySystem.Editor
                 ReleaseModeDefault = targets.ItemSettings.ReleaseModeDefault,
                 AllowOtherGrab = targets.ItemSettings.AllowOtherGrab,
                 OtherGrabRadius = GetOtherGrabRadius(targets) ?? targets.ItemSettings.OtherGrabRadius,
+                OtherGrabCenter = targets.ItemSettings.OtherGrabCenter,
                 ThrowCollider = targets.ItemSettings.ThrowCollider,
                 NumberedAttachPointOrder = targets.GetNumberedAttachPointOrder(),
             };
@@ -499,6 +500,7 @@ namespace Serre.EasyCarrySystem.Editor
             // Older snapshots have no radius. Keep the prefab value in that case.
             if (snapshot.OtherGrabRadius > 0f)
                 SetOtherGrabRadius(targets, snapshot.OtherGrabRadius, false);
+            SetOtherGrabCenter(targets, snapshot.OtherGrabCenter, false);
             targets.SetNumberedAttachPointOrder(snapshot.NumberedAttachPointOrder);
             EasyCarrySystemEditorSharedUtility.EnsureMenuObjectReferences(targets);
             for (var i = 0; i < AttachPointNames.Length; i++)
@@ -563,6 +565,42 @@ namespace Serre.EasyCarrySystem.Editor
         internal static Transform FindOtherGrabRoot(EasyCarrySystemItemReference item)
         {
             return FindChildRecursive(item.EasyCarrySystemRoot, "CI_Root")?.Find("OtherGrab_Root");
+        }
+
+        internal static void SetOtherGrabCenter(EasyCarrySystemItemReference item, Vector3 center, bool recordUndo)
+        {
+#if VRC_SDK_VRCSDK3
+            var root = FindOtherGrabRoot(item);
+            var tip = root != null ? root.Find("OtherGrab_Target") : null;
+            var output = root != null ? root.parent.Find("OtherGrab_Position") : null;
+            if (tip == null || output == null || !output.TryGetComponent<VRCPositionConstraint>(out var tracking))
+                return;
+
+            // Keep the bone length unchanged. Only the tip's displacement from rest
+            // should move the item and contacts, not the selected grab center.
+            var rest = tip.localPosition;
+            var shifted = !center.Equals(Vector3.zero);
+            var offset = shifted ? -rest : Vector3.zero;
+            if (recordUndo)
+                Undo.RecordObjects(new Object[] { item, root, tracking }, "Move Easy Carry System Grab Center");
+            item.ItemSettings.OtherGrabCenter = center;
+            if (recordUndo)
+            {
+                EditorUtility.SetDirty(item);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(item);
+            }
+            if (!root.localPosition.Equals(center - rest))
+            {
+                root.localPosition = center - rest;
+                EditorUtility.SetDirty(root);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(root);
+            }
+            if (tracking.SolveInLocalSpace == shifted && tracking.PositionOffset.Equals(offset)) return;
+            tracking.SolveInLocalSpace = shifted;
+            tracking.PositionOffset = offset;
+            EditorUtility.SetDirty(tracking);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(tracking);
+#endif
         }
 
         internal static float? GetOtherGrabRadius(EasyCarrySystemItemReference item)

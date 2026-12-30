@@ -18,6 +18,10 @@ namespace Serre.EasyCarrySystem.Editor
         private readonly Dictionary<string, bool> foldouts = new Dictionary<string, bool>();
         private UnityEditor.Editor authoringEditor;
         private bool runtimePreviewEnabled;
+        private Transform watchedContact;
+        private Vector3 lastContactPosition;
+        private Quaternion lastContactRotation;
+        private double nextContactRepaint;
 
         private void OnEnable()
         {
@@ -35,10 +39,14 @@ namespace Serre.EasyCarrySystem.Editor
                 EasyCarrySystemEditorSharedUtility.SyncNumberedAttachPointAvailability(targets, false);
                 EasyCarrySystemEditorSharedUtility.SyncAllAttachmentMethodComponents(targets, false);
             }
+            Selection.selectionChanged += TrackContactSelection;
+            TrackContactSelection();
         }
 
         private void OnDisable()
         {
+            Selection.selectionChanged -= TrackContactSelection;
+            StopContactTracking();
             DestroyAuthoringEditor();
 
             activeEditorCount = Mathf.Max(0, activeEditorCount - 1);
@@ -47,6 +55,55 @@ namespace Serre.EasyCarrySystem.Editor
                 EditorApplication.update -= SyncEditHandles;
                 Selection.selectionChanged -= EndEditWhenSelectionLeaves;
             }
+        }
+
+        // This inspector hosts both Basic and Advanced. Observe only the selected
+        // contact, without slowing down the actual Transform or group updates.
+        private void TrackContactSelection()
+        {
+            StopContactTracking();
+            var selected = Selection.activeTransform;
+            if (Application.isPlaying || selected == null || !(target is EasyCarrySystemItemReference item)
+                || item == null || !IsContactSelection(item, selected)) return;
+
+            watchedContact = selected;
+            lastContactPosition = selected.localPosition;
+            lastContactRotation = selected.localRotation;
+            nextContactRepaint = 0;
+            EditorApplication.update += UpdateContactRepaint;
+            SceneView.duringSceneGui += FlushContactOnMouseUp;
+        }
+
+        private void StopContactTracking()
+        {
+            EditorApplication.update -= UpdateContactRepaint;
+            SceneView.duringSceneGui -= FlushContactOnMouseUp;
+            watchedContact = null;
+        }
+
+        private void FlushContactOnMouseUp(SceneView view)
+        {
+            if (Event.current.rawType != EventType.MouseUp) return;
+            nextContactRepaint = 0;
+            UpdateContactRepaint();
+        }
+
+        private void UpdateContactRepaint()
+        {
+            if (watchedContact == null || Application.isPlaying)
+            {
+                StopContactTracking();
+                return;
+            }
+            var now = EditorApplication.timeSinceStartup;
+            if (now < nextContactRepaint) return;
+            var position = watchedContact.localPosition;
+            var rotation = watchedContact.localRotation;
+            if (position.Equals(lastContactPosition) && rotation.Equals(lastContactRotation)) return;
+            lastContactPosition = position;
+            lastContactRotation = rotation;
+            nextContactRepaint = now + 0.1;
+            Repaint();
         }
 
         public override void OnInspectorGUI()
@@ -883,19 +940,8 @@ namespace Serre.EasyCarrySystem.Editor
             }
         }
 
-        private static bool IsSelectionWithinEdit(EasyCarrySystemItemReference targets)
+        private static bool IsContactSelection(EasyCarrySystemItemReference targets, Transform selected)
         {
-            var selected = Selection.activeTransform;
-            if (selected == null)
-            {
-                return false;
-            }
-
-            if (selected == targets.transform || selected == targets.EasyCarrySystemRoot)
-            {
-                return true;
-            }
-
             if ((targets.CIItemSizeEditing || targets.CIItemSizeContactEditing) && selected == targets.CIItemSize)
             {
                 return true;
@@ -909,6 +955,7 @@ namespace Serre.EasyCarrySystem.Editor
                 return true;
             }
 
+            if (!targets.AnyContactEditing()) return false;
             foreach (var contactName in EasyCarrySystemEditorSharedUtility.ContactNames)
             {
                 if (targets.GetContactEditing(contactName)
@@ -917,6 +964,15 @@ namespace Serre.EasyCarrySystem.Editor
                     return true;
                 }
             }
+            return false;
+        }
+
+        private static bool IsSelectionWithinEdit(EasyCarrySystemItemReference targets)
+        {
+            var selected = Selection.activeTransform;
+            if (selected == null) return false;
+            if (selected == targets.transform || selected == targets.EasyCarrySystemRoot
+                || IsContactSelection(targets, selected)) return true;
 
             foreach (var attachPointName in EasyCarrySystemEditorSharedUtility.AttachPointNames)
             {

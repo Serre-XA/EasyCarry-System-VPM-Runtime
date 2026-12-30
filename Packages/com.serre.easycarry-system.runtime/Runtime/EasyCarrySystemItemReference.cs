@@ -77,6 +77,7 @@ namespace Serre.EasyCarrySystem
         public int ReleaseModeDefault;
         public bool AllowOtherGrab;
         public float OtherGrabRadius;
+        public Vector3 OtherGrabCenter;
         public bool WorldFixedDefault;
         public bool ThrowDefault;
         public EasyCarrySystemThrowColliderSettings ThrowCollider;
