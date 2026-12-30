@@ -817,6 +817,9 @@ namespace Serre.EasyCarrySystem.Editor
             EditorUtility.SetDirty(item);
         }
 
+        // Alpha 1 exposed mode 3 without a matching Animator state. Preserve world fixing.
+        private static int NormalizeReleaseMode(int mode) => mode == 3 ? 1 : mode;
+
         internal static int GetReleaseModeDefault(EasyCarrySystemItemReference targets)
         {
             var settings = targets.ItemSettings;
@@ -824,13 +827,13 @@ namespace Serre.EasyCarrySystem.Editor
                 ? targets.GeneratedEasyCarrySystem.GetComponent<ModularAvatarParameters>() : null;
             var mode = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == ReleaseModeParameterName);
             if (settings.ReleaseModeInitialized)
-                return mode.HasValue && mode.Value.nameOrPrefix == ReleaseModeParameterName
-                    ? Mathf.RoundToInt(mode.Value.defaultValue) : settings.ReleaseModeDefault;
+                return NormalizeReleaseMode(mode.HasValue && mode.Value.nameOrPrefix == ReleaseModeParameterName
+                    ? Mathf.RoundToInt(mode.Value.defaultValue) : settings.ReleaseModeDefault);
             if (settings.Initialized)
                 return GetStoredReleaseMode(settings);
             // New items may already have a default configured in MA Parameters.
             if (mode.HasValue && !Mathf.Approximately(mode.Value.defaultValue, 0f))
-                return Mathf.RoundToInt(mode.Value.defaultValue);
+                return NormalizeReleaseMode(Mathf.RoundToInt(mode.Value.defaultValue));
             var freeze = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == WorldFixedParameterName);
             var throwing = parameters?.parameters?.Find(p => !p.isPrefix && p.nameOrPrefix == ThrowParameterName);
             return throwing.HasValue && throwing.Value.defaultValue > 0.5f ? 2
@@ -839,7 +842,7 @@ namespace Serre.EasyCarrySystem.Editor
 
         private static int GetStoredReleaseMode(EasyCarrySystemItemSettings settings)
         {
-            return settings.ReleaseModeInitialized ? settings.ReleaseModeDefault
+            return settings.ReleaseModeInitialized ? NormalizeReleaseMode(settings.ReleaseModeDefault)
                 : settings.ThrowDefault ? 2 : settings.WorldFixedDefault ? 1 : 0;
         }
 
@@ -886,7 +889,7 @@ namespace Serre.EasyCarrySystem.Editor
 
                 if (parameter.nameOrPrefix == ReleaseModeParameterName)
                 {
-                    snapshot.ReleaseModeDefault = Mathf.RoundToInt(parameter.defaultValue);
+                    snapshot.ReleaseModeDefault = NormalizeReleaseMode(Mathf.RoundToInt(parameter.defaultValue));
                     snapshot.ReleaseModeInitialized = true;
                 }
                 else if (parameter.nameOrPrefix == WorldFixedParameterName)
