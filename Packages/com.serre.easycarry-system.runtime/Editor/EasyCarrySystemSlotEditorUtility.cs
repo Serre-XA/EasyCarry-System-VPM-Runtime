@@ -700,10 +700,36 @@ namespace Serre.EasyCarrySystem.Editor
 
         internal const int ThrowReleaseMode = 2;
 
+        private static void SyncThrownParameters(EasyCarrySystemItemReference item, bool throwing, bool recordUndo)
+        {
+            var parameters = item.GeneratedEasyCarrySystem?.GetComponent<ModularAvatarParameters>();
+            if (parameters == null || parameters.parameters == null) return;
+
+            // Keep the Animator bools, but only register them in Expression Parameters for throwable items.
+            var syncType = throwing ? ParameterSyncType.Bool : ParameterSyncType.NotSynced;
+            var changed = false;
+            for (var i = 0; i < parameters.parameters.Count; i++)
+            {
+                var parameter = parameters.parameters[i];
+                if (parameter.isPrefix || (parameter.nameOrPrefix != "Item/IsThrownL"
+                    && parameter.nameOrPrefix != "Item/IsThrownR")) continue;
+                if (parameter.syncType == syncType) continue;
+
+                if (recordUndo && !changed) Undo.RecordObject(parameters, "Update Easy Carry System Throw Sync");
+                parameter.syncType = syncType;
+                parameters.parameters[i] = parameter;
+                changed = true;
+            }
+            if (!changed) return;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(parameters);
+            EditorUtility.SetDirty(parameters);
+        }
+
         internal static void SyncThrowAvailability(EasyCarrySystemItemReference item, int mode, bool recordUndo)
         {
             if (item == null || item.EasyCarrySystemRoot == null) return;
             bool throwing = mode == ThrowReleaseMode;
+            SyncThrownParameters(item, throwing, recordUndo);
 
             void SetIncluded(Transform child, bool included, bool collider)
             {
