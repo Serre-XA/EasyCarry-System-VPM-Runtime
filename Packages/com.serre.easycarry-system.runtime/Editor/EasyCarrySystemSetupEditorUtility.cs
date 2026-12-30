@@ -12,6 +12,7 @@ namespace Serre.EasyCarrySystem.Editor
     internal static class EasyCarrySystemSetupEditorUtility
     {
         private const string PrefabRelativePathFormat = "Prefabs/EasyCarrySystem_{0:00}.prefab";
+        private const string MeshSettingsPrefabPath = "Prefabs/Base/MeshSettings.prefab";
         private const string GeneratedObjectNamePrefix = "ECS_";
         private const int SlotCount = 16;
 
@@ -188,6 +189,11 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
             SetupItemConstraints(itemObject, ciRoot, parentSource);
+            if (!TryAddMeshSettings(itemObject))
+            {
+                Undo.RevertAllDownToGroup(undoGroup);
+                return;
+            }
 #else
             Debug.LogError("VRC SDK was not found, so the Easy Carry System constraints could not be created.", itemObject);
             Undo.RevertAllDownToGroup(undoGroup);
@@ -219,6 +225,8 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
+            DrawMissingMeshSettings(target);
+
             var missingParent = target.GetComponent<VRCParentConstraint>() == null;
             var missingScale = target.GetComponent<VRCScaleConstraint>() == null;
             if (!missingParent && !missingScale)
@@ -249,6 +257,19 @@ namespace Serre.EasyCarrySystem.Editor
         }
 
 #if VRC_SDK_VRCSDK3
+        private static void DrawMissingMeshSettings(EasyCarrySystemItemReference target)
+        {
+            if (target.TryGetComponent<ModularAvatarMeshSettings>(out _)) return;
+
+            EditorGUILayout.HelpBox("MA Mesh Settingsがありません。必要に応じてECSの標準設定を追加できます。", MessageType.Warning);
+            using (new EditorGUI.DisabledScope(Application.isPlaying || EditorUtility.IsPersistent(target)
+                || !target.gameObject.scene.IsValid()))
+            {
+                if (GUILayout.Button("MA Mesh Settingsを再セットアップ") && TryAddMeshSettings(target.gameObject))
+                    GUIUtility.ExitGUI();
+            }
+        }
+
         internal static void RestoreMissingItemConstraints(EasyCarrySystemItemReference target)
         {
             if (target == null || target.GeneratedEasyCarrySystem == null || Application.isPlaying
@@ -312,6 +333,27 @@ namespace Serre.EasyCarrySystem.Editor
         }
 
 #if VRC_SDK_VRCSDK3
+        private static bool TryAddMeshSettings(GameObject itemObject)
+        {
+            if (itemObject.TryGetComponent<ModularAvatarMeshSettings>(out _)) return true;
+
+            var prefab = EasyCarrySystemPackageAssets.LoadAsset<GameObject>(MeshSettingsPrefabPath);
+            if (prefab == null || !prefab.TryGetComponent<ModularAvatarMeshSettings>(out var template))
+            {
+                Debug.LogError($"{MeshSettingsPrefabPath} にMA Mesh Settingsが見つからないため、追加できません。", itemObject);
+                return false;
+            }
+
+            var settings = Undo.AddComponent<ModularAvatarMeshSettings>(itemObject);
+            if (settings == null) return false;
+
+            EditorUtility.CopySerializedManagedFieldsOnly(template, settings);
+            settings.enabled = template.enabled;
+            EditorUtility.SetDirty(settings);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(settings);
+            return true;
+        }
+
         private static void SetupItemConstraints(GameObject itemObject, Transform ciRoot, Transform parentSource)
         {
             var itemTransform = itemObject.transform;

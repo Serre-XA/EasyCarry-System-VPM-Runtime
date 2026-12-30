@@ -625,7 +625,7 @@ MonoBehaviour:
     contentTypes: -1
   snapToHand: 0
   grabMovement: 1
-  maxStretch: 5
+  maxStretch: Infinity
   maxStretchCurve:
     serializedVersion: 2
     m_Curve: []
