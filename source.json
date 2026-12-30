@@ -1,0 +1,16 @@
+{
+  "name": "Serre VPM Repository",
+  "id": "com.serre.easycarry-system.runtime.listing",
+  "url": "https://Serre-XA.github.io/EasyCarry-System-VPM-Runtime/index.json",
+  "author": {
+    "name": "Serre-XA",
+    "email": "133144046+Serre-XA@users.noreply.github.com",
+    "url": ""
+  },
+  "description": "Listing for Easy Carry System Basic",
+  "bannerUrl": "banner.png",
+  "githubRepos": [
+    "Serre-XA/EasyCarry-System-VPM-Runtime"
+  ],
+  "packages": []
+}

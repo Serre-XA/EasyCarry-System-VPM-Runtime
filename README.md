@@ -23,8 +23,9 @@ Easy Carry Systemは、VRChatアバター向けの持ち運び・装備ギミッ
 ## 動作環境
 
 - Unity 2022.3
-- VRChat SDK - Avatars 3.10.x
-- Modular Avatar 1.17.1以上、2.0.0未満
+- VRChat SDK - Avatars 3.10.6以上、3.11.0未満
+- Modular Avatar 1.20.0以上、2.0.0未満
+- NDMF 1.15.0以上、2.0.0未満
 
 ## インストール
 
@@ -68,7 +69,7 @@ Easy Carry Systemは、VRChatアバター向けの持ち運び・装備ギミッ
 <!-- TODO: MA Bone Proxy、既存コンポーネント、アップロード前処理などの注意点を記載する。 -->
 
 - 導入前にUnityプロジェクトのバックアップを作成してください。
-- 対応するVRChat SDKとModular Avatarが導入されていることを確認してください。
+- 「動作環境」に記載のバージョンのVRChat SDK、Modular Avatar、NDMFが導入されていることを確認してください。
 
 ## 更新とアンインストール
 
