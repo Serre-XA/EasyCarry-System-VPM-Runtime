@@ -8,11 +8,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 445585213753192318, guid: 9481ae1da46b4d7bb41b3d4a32cd438a,
-        type: 3}
-      propertyPath: collisionTags.Array.data[0]
-      value: CarryItem_08
-      objectReference: {fileID: 0}
     - target: {fileID: 403591923474199583, guid: 9481ae1da46b4d7bb41b3d4a32cd438a,
         type: 3}
       propertyPath: collisionTags.Array.data[0]
