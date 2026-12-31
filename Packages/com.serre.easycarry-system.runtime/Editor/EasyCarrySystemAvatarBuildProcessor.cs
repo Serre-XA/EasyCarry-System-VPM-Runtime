@@ -170,11 +170,14 @@ namespace Serre.EasyCarrySystem.Editor
 
             var root = EasyCarrySystemSlotEditorUtility.FindOtherGrabRoot(target);
             var tip = root != null ? root.Find("OtherGrab_Target") : null;
-            var output = root != null ? root.parent.Find("OtherGrab_Position") : null;
+            var output = root != null ? EasyCarrySystemSlotEditorUtility.ResolveItemParentSource(root.parent, true) : null;
             if (tip == null || !tip.gameObject.activeSelf || tip.CompareTag("EditorOnly")
                 || !root.TryGetComponent<VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone>(out var bone)
                 || !bone.enabled || output == null || !output.gameObject.activeSelf || output.CompareTag("EditorOnly")
-                || !output.TryGetComponent<VRCPositionConstraint>(out var position)
+                || !output.parent.gameObject.activeSelf || output.parent.CompareTag("EditorOnly")
+                || !output.parent.TryGetComponent<VRCPositionConstraint>(out var position)
+                || position.SolveInLocalSpace || position.PositionOffset != Vector3.zero
+                || output.localPosition != -target.ItemSettings.OtherGrabCenter
                 || !position.enabled || position.Sources.Count < 1 || position.Sources[0].SourceTransform != tip
                 || tracking == null || !tracking.enabled || tracking.Sources.Count < 2
                 || tracking.Sources[0].SourceTransform != contacts.parent || tracking.Sources[1].SourceTransform != output)

@@ -314,7 +314,9 @@ namespace Serre.EasyCarrySystem.Editor
 
         internal static Transform ResolveItemParentSource(Transform ciRoot, bool allowOtherGrab)
         {
-            return allowOtherGrab && ciRoot != null ? ciRoot.Find("OtherGrab_Position") : ciRoot;
+            return allowOtherGrab && ciRoot != null
+                ? ciRoot.Find("OtherGrab_Tracking/OtherGrab_Position")
+                : ciRoot;
         }
 
         internal static void MigrateOtherGrabSource(EasyCarrySystemItemReference item)
@@ -496,11 +498,11 @@ namespace Serre.EasyCarrySystem.Editor
 
             snapshot.EnsureInitialized();
             targets.ItemSettings.AllowOtherGrab = snapshot.AllowOtherGrab;
+            targets.ItemSettings.OtherGrabCenter = snapshot.OtherGrabCenter;
             ApplyOtherGrabAvailability(targets, snapshot.AllowOtherGrab, false);
             // Older snapshots have no radius. Keep the prefab value in that case.
             if (snapshot.OtherGrabRadius > 0f)
                 SetOtherGrabRadius(targets, snapshot.OtherGrabRadius, false);
-            SetOtherGrabCenter(targets, snapshot.OtherGrabCenter, false);
             targets.SetNumberedAttachPointOrder(snapshot.NumberedAttachPointOrder);
             EasyCarrySystemEditorSharedUtility.EnsureMenuObjectReferences(targets);
             for (var i = 0; i < AttachPointNames.Length; i++)
@@ -571,37 +573,49 @@ namespace Serre.EasyCarrySystem.Editor
         {
 #if VRC_SDK_VRCSDK3
             var root = FindOtherGrabRoot(item);
-            var tip = root != null ? root.Find("OtherGrab_Target") : null;
-            var output = root != null ? root.parent.Find("OtherGrab_Position") : null;
-            if (tip == null || output == null || !output.TryGetComponent<VRCPositionConstraint>(out var tracking))
-                return;
-
-            // Keep the bone length unchanged. Only the tip's displacement from rest
-            // should move the item and contacts, not the selected grab center.
-            var rest = tip.localPosition;
-            var shifted = !center.Equals(Vector3.zero);
-            var offset = shifted ? -rest : Vector3.zero;
-            if (recordUndo)
-                Undo.RecordObjects(new Object[] { item, root, tracking }, "Move Easy Carry System Grab Center");
+            var output = root != null ? ResolveItemParentSource(root.parent, true) : null;
+            if (output == null) return;
+            if (recordUndo) Undo.RecordObject(item, "Move Easy Carry System Grab Center");
             item.ItemSettings.OtherGrabCenter = center;
             if (recordUndo)
             {
                 EditorUtility.SetDirty(item);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(item);
             }
-            if (!root.localPosition.Equals(center - rest))
-            {
-                root.localPosition = center - rest;
-                EditorUtility.SetDirty(root);
-                PrefabUtility.RecordPrefabInstancePropertyModifications(root);
-            }
-            if (tracking.SolveInLocalSpace == shifted && tracking.PositionOffset.Equals(offset)) return;
-            tracking.SolveInLocalSpace = shifted;
-            tracking.PositionOffset = offset;
-            EditorUtility.SetDirty(tracking);
-            PrefabUtility.RecordPrefabInstancePropertyModifications(tracking);
+            ApplyOtherGrabCenter(root, output, center, recordUndo);
 #endif
         }
+
+#if VRC_SDK_VRCSDK3
+        private static void ApplyOtherGrabCenter(Transform root, Transform output, Vector3 center, bool recordUndo)
+        {
+            var tip = root.Find("OtherGrab_Target");
+            if (tip == null || !output.parent.TryGetComponent<VRCPositionConstraint>(out var tracking)) return;
+
+            // The tip's local position only captures stretch. Track it in world space and
+            // subtract the grab center in CI_Root's axes, independent of PhysBone rotation.
+            SetGrabLocalPosition(root, center - tip.localPosition, recordUndo);
+            SetGrabLocalPosition(output.parent, center, recordUndo);
+            SetGrabLocalPosition(output, -center, recordUndo);
+            // Keep all compensation on the child, never on the world-space constraint.
+            if (!tracking.SolveInLocalSpace && tracking.PositionOffset.Equals(Vector3.zero)) return;
+            if (recordUndo) Undo.RecordObject(tracking, "Move Easy Carry System Grab Center");
+            tracking.SolveInLocalSpace = false;
+            tracking.PositionOffset = Vector3.zero;
+            tracking.ApplyConfigurationChanges();
+            EditorUtility.SetDirty(tracking);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(tracking);
+        }
+
+        private static void SetGrabLocalPosition(Transform target, Vector3 position, bool recordUndo)
+        {
+            if (target.localPosition.Equals(position)) return;
+            if (recordUndo) Undo.RecordObject(target, "Move Easy Carry System Grab Center");
+            target.localPosition = position;
+            EditorUtility.SetDirty(target);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+        }
+#endif
 
         internal static float? GetOtherGrabRadius(EasyCarrySystemItemReference item)
         {
@@ -669,7 +683,15 @@ namespace Serre.EasyCarrySystem.Editor
             var root = FindOtherGrabRoot(item);
             if (root == null) return;
             SetGrabObjectEnabled(root, enabled, recordUndo);
-            SetGrabObjectEnabled(root.parent.Find("OtherGrab_Position"), enabled, recordUndo);
+            var output = ResolveItemParentSource(root.parent, true);
+            if (output != null)
+            {
+                SetGrabObjectEnabled(output.parent, enabled, recordUndo);
+                SetGrabObjectEnabled(output, enabled, recordUndo);
+#if VRC_SDK_VRCSDK3
+                ApplyOtherGrabCenter(root, output, item.ItemSettings.OtherGrabCenter, recordUndo);
+#endif
+            }
 #if VRC_SDK_VRCSDK3
             var contacts = item.EasyCarrySystemRoot.Find("CarryItem/CI_MainConst/CI_Contacts");
             var constraint = contacts != null ? contacts.GetComponent<VRCPositionConstraint>() : null;
