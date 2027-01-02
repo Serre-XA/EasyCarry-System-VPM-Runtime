@@ -12,7 +12,7 @@ namespace Serre.EasyCarrySystem.Editor
     internal static class EasyCarrySystemSetupEditorUtility
     {
         private const string PrefabRelativePathFormat = "Prefabs/EasyCarrySystem_{0:00}.prefab";
-        private const string MeshSettingsPrefabPath = "Prefabs/Base/MeshSettings.prefab";
+        private const string MeshSettingsPrefabPath = "Prefabs/Base/EasyCarrySystem_MeshSettings.prefab";
         private const string GeneratedObjectNamePrefix = "ECS_";
         private const int SlotCount = 16;
 

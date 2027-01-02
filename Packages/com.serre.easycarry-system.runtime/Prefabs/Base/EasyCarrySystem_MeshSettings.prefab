@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5773270431362527899}
   - component: {fileID: 1066464884080900704}
   m_Layer: 0
-  m_Name: MeshSettings
+  m_Name: EasyCarrySystem_MeshSettings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
