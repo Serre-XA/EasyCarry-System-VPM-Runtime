@@ -75,6 +75,9 @@ namespace Serre.EasyCarrySystem
         // Keep legacy defaults for migration of existing items.
         public bool ReleaseModeInitialized;
         public int ReleaseModeDefault;
+        // Items saved before throw availability was separated use release mode 2.
+        public bool ThrowAvailabilityInitialized;
+        public bool AllowThrow;
         public bool AllowOtherGrab;
         public float OtherGrabRadius;
         public Vector3 OtherGrabCenter;

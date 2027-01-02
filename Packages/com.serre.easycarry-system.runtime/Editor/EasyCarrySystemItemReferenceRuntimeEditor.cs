@@ -151,7 +151,7 @@ namespace Serre.EasyCarrySystem.Editor
                 return;
             }
 
-            if (EasyCarrySystemSlotEditorUtility.GetReleaseModeDefault(targets) == EasyCarrySystemSlotEditorUtility.ThrowReleaseMode)
+            if (EasyCarrySystemSlotEditorUtility.IsThrowEnabled(targets))
                 EasyCarrySystemEditorSharedUtility.DrawMissingThrowOptionSection(targets);
 
             EditorGUI.BeginChangeCheck();

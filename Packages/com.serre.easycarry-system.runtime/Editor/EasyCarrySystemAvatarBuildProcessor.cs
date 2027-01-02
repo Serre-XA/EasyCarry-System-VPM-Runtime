@@ -95,8 +95,7 @@ namespace Serre.EasyCarrySystem.Editor
                 }
 
                 EasyCarrySystemSlotEditorUtility.ApplyStoredSettings(target, true);
-                if (!throwOptionChecked && EasyCarrySystemSlotEditorUtility.GetReleaseModeDefault(target)
-                    == EasyCarrySystemSlotEditorUtility.ThrowReleaseMode)
+                if (!throwOptionChecked && EasyCarrySystemSlotEditorUtility.IsThrowEnabled(target))
                 {
                     if (!EasyCarrySystemEditorSharedUtility.HasThrowOption(avatarGameObject.transform))
                     {

@@ -408,6 +408,8 @@ namespace Serre.EasyCarrySystem.Editor
                 Initialized = true,
                 ReleaseModeInitialized = targets.ItemSettings.ReleaseModeInitialized,
                 ReleaseModeDefault = targets.ItemSettings.ReleaseModeDefault,
+                ThrowAvailabilityInitialized = true,
+                AllowThrow = IsThrowEnabled(targets),
                 AllowOtherGrab = targets.ItemSettings.AllowOtherGrab,
                 OtherGrabRadius = GetOtherGrabRadius(targets) ?? targets.ItemSettings.OtherGrabRadius,
                 OtherGrabCenter = targets.ItemSettings.OtherGrabCenter,
@@ -722,6 +724,16 @@ namespace Serre.EasyCarrySystem.Editor
 
         internal const int ThrowReleaseMode = 2;
 
+        private static bool ResolveThrowAvailability(EasyCarrySystemItemSettings settings, int mode)
+        {
+            return settings.ThrowAvailabilityInitialized ? settings.AllowThrow : mode == ThrowReleaseMode;
+        }
+
+        internal static bool IsThrowEnabled(EasyCarrySystemItemReference item)
+        {
+            return ResolveThrowAvailability(item.ItemSettings, GetReleaseModeDefault(item));
+        }
+
         private static void SyncThrownParameters(EasyCarrySystemItemReference item, bool throwing, bool recordUndo)
         {
             var parameters = item.GeneratedEasyCarrySystem?.GetComponent<ModularAvatarParameters>();
@@ -750,7 +762,7 @@ namespace Serre.EasyCarrySystem.Editor
         internal static void SyncThrowAvailability(EasyCarrySystemItemReference item, int mode, bool recordUndo)
         {
             if (item == null || item.EasyCarrySystemRoot == null) return;
-            bool throwing = mode == ThrowReleaseMode;
+            bool throwing = ResolveThrowAvailability(item.ItemSettings, mode);
             SyncThrownParameters(item, throwing, recordUndo);
 
             void SetIncluded(Transform child, bool included, bool collider)
@@ -870,11 +882,18 @@ namespace Serre.EasyCarrySystem.Editor
 
         internal static bool SetReleaseModeDefault(EasyCarrySystemItemReference targets, int mode)
         {
+            // Preserve availability when changing only the initial action, including on a legacy item.
+            return SetReleaseSettings(targets, mode, mode == ThrowReleaseMode || IsThrowEnabled(targets));
+        }
+
+        internal static bool SetReleaseSettings(EasyCarrySystemItemReference targets, int mode, bool allowThrow)
+        {
             var parameters = targets.GeneratedEasyCarrySystem != null
                 ? targets.GeneratedEasyCarrySystem.GetComponent<ModularAvatarParameters>() : null;
             var index = parameters?.parameters?.FindIndex(p => !p.isPrefix && p.nameOrPrefix == ReleaseModeParameterName) ?? -1;
             if (index < 0) return false;
 
+            if (!allowThrow && mode == ThrowReleaseMode) mode = 0;
             var parameter = parameters.parameters[index];
             Undo.RecordObject(targets, "Set Easy Carry System Release Mode");
             Undo.RecordObject(parameters, "Set Easy Carry System Release Mode");
@@ -883,6 +902,8 @@ namespace Serre.EasyCarrySystem.Editor
             parameters.parameters[index] = parameter;
             targets.ItemSettings.ReleaseModeDefault = mode;
             targets.ItemSettings.ReleaseModeInitialized = true;
+            targets.ItemSettings.AllowThrow = allowThrow;
+            targets.ItemSettings.ThrowAvailabilityInitialized = true;
             SyncThrowAvailability(targets, mode, true);
             PrefabUtility.RecordPrefabInstancePropertyModifications(parameters);
             PrefabUtility.RecordPrefabInstancePropertyModifications(targets);
@@ -950,7 +971,8 @@ namespace Serre.EasyCarrySystem.Editor
             }
 
             // Set the migration marker before the restored settings are captured again.
-            SetReleaseModeDefault(targets, GetStoredReleaseMode(snapshot));
+            var mode = GetStoredReleaseMode(snapshot);
+            SetReleaseSettings(targets, mode, ResolveThrowAvailability(snapshot, mode));
 
             Undo.RecordObject(parametersComponent, "Restore Easy Carry System Option Defaults");
             var changed = false;
