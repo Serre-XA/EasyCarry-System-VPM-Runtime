@@ -1,7 +1,7 @@
 {
   "name": "com.serre.easycarry-system.runtime",
   "displayName": "Easy Carry System Basic",
-  "version": "1.1.0",
+  "version": "1.1.1-alpha.1",
   "unity": "2022.3",
   "description": "Basic components and editor support for Easy Carry System.",
   "license": "MIT",
